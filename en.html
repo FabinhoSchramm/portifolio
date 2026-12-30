@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fabio Schramm, full stack developer</title>
+<meta name="description" content="Full stack developer in Curitiba, Brazil. End-to-end systems: management, chain of custody, vehicle telemetry and automation with Python, Node.js and React.">
+<link rel="canonical" href="https://fabinhoschramm.github.io/portifolio/en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://fabinhoschramm.github.io/portifolio/">
+<link rel="alternate" hreflang="en" href="https://fabinhoschramm.github.io/portifolio/en.html">
+<link rel="alternate" hreflang="x-default" href="https://fabinhoschramm.github.io/portifolio/">
+<meta name="theme-color" content="#c8141d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Fabio Schramm, full stack developer">
+<meta property="og:description" content="Management systems, chain of custody, vehicle telemetry and automation. Projects, experience and contact.">
+<meta property="og:url" content="https://fabinhoschramm.github.io/portifolio/en.html">
+<meta property="og:image" content="https://fabinhoschramm.github.io/portifolio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/main.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+
+<div id="fundo" aria-hidden="true"><output id="gigante">000000</output></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="etiquetas" aria-hidden="true"></div>
+
+<header class="topo">
+  <a class="marca" href="#inicio">Fabio Schramm</a>
+  <nav aria-label="Main">
+    <a href="#custodia">Projects</a>
+    <a href="#trajetoria">Experience</a>
+    <a href="#contato">Contact</a>
+    <a id="idioma" href="index.html" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a>
+  </nav>
+  <button id="motor" type="button" title="Guided tour, with sound" data-volta aria-pressed="false" hidden><span>Start tour</span></button>
+</header>
+
+<main id="conteudo">
+
+<section class="cena hero" id="inicio" data-cena="inicio">
+  <h1><span>Fabio</span> <span>Schramm</span></h1>
+  <div class="txt">
+    <div class="bloco">
+      <p class="lead">Full stack developer in Curitiba, Brazil. Lead developer of Anúbis at the Paraná Forensic Police, from system design to team leadership.</p>
+      <p class="mote">Always moving, like in rally.</p>
+      <p class="acoes"><a class="btn" href="#custodia">View projects</a><a class="btn vazado" href="#contato">Get in touch</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cena" id="custodia" data-cena="custodia">
+  <div class="txt">
+    <div class="bloco">
+      <ul class="selos"><li>In production</li><li>Current project</li></ul>
+      <h2>Anúbis</h2>
+      <p class="lead">Chain of custody, weapons destruction and adverse event reporting system for the Paraná Forensic Police.</p>
+      <p>Every piece of evidence has a permanent history: who received it, who took it out, where it is stored, and under which seal and evidence number. I am the lead developer, responsible for the system from design to team leadership.</p>
+      <ul class="pontos">
+        <li><b>Custody:</b> signed transfers from origin to destination</li>
+        <li><b>SCDA:</b> weapons destruction control</li>
+        <li><b>NEA:</b> adverse events, integrated with <span class="junto">e-Protocolo</span></li>
+      </ul>
+      <p class="pilha">Python, FastAPI, MongoDB, React and Kotlin</p>
+      <button class="btn" type="button" data-ficha="f-custodia">View details</button>
+    </div>
+  </div>
+</section>
+
+<section class="cena" id="sigma" data-cena="sigma">
+  <div class="txt">
+    <div class="bloco">
+      <ul class="selos"><li>Officially approved</li><li>In production</li></ul>
+      <h2>S.I.G.M.A</h2>
+      <p class="lead">Integrated Maintenance and Fuel Management System.</p>
+      <p>Fleet management for the Paraná Forensic Police, established by Ordinance No. 043/2026-GAB. Built end to end, from requirements to deployment.</p>
+      <ul class="pontos">
+        <li>Fuel and maintenance dashboards</li>
+        <li>Preventive maintenance and driver's license alerts</li>
+        <li>Vehicle loans with approval</li>
+      </ul>
+      <p class="pilha">Node.js, Express, MongoDB and React</p>
+      <button class="btn" type="button" data-ficha="f-sigma">View details</button>
+    </div>
+  </div>
+</section>
+
+<section class="cena" id="sinapsi" data-cena="sinapsi">
+  <div class="txt">
+    <div class="bloco">
+      <ul class="selos"><li>In production</li></ul>
+      <h2>SinaPSI</h2>
+      <p class="lead">Psychiatric examination scheduling system for the Paraná Forensic Police.</p>
+      <p>Books each examination around the psychiatrists' schedules and time off in lieu, and emails the criminal courts and relevant agencies. Built end to end.</p>
+      <ul class="pontos">
+        <li>Automatic distribution among psychiatrists</li>
+        <li>Time off in lieu, vacations and holidays</li>
+        <li>Email notices at every step</li>
+      </ul>
+      <ul class="legenda" aria-label="Schedule colors"><li>Scheduled</li><li>Completed</li><li>No-show</li></ul>
+      <p class="pilha">Node.js, MongoDB, React and TanStack Query</p>
+      <button class="btn" type="button" data-ficha="f-sinapsi">View details</button>
+    </div>
+  </div>
+</section>
+
+<section class="cena dir" id="telemetria" data-cena="telemetria">
+  <div class="txt">
+    <div class="bloco">
+      <h2>Telemetry dashboard</h2>
+      <p class="lead">Web dashboard with RPM, OBD-II, GPS and temperature data from the fleets served by Cllick Solutions.</p>
+      <p>Built end to end, from data collection to the dashboard. Processing and reporting, once manual, became automatic.</p>
+      <p class="numero"><b>70%</b> less time spent producing reports</p>
+      <p class="pilha">Django, Pandas, Chart.js, MySQL and Google Maps API</p>
+      <button class="btn" type="button" data-ficha="f-telemetria">View details</button>
+    </div>
+  </div>
+</section>
+
+<section class="cena" id="odometro" data-cena="odometro">
+  <div class="txt">
+    <div class="bloco">
+      <h2>Real-Time ODO Sync</h2>
+      <p class="lead">Remote odometer correction for vehicle trackers over SMS.</p>
+      <p>The GV50 and GV55 models lost GSM signal along the route and recorded the wrong mileage. The script reads the value reported by the driver and reconfigures the device.</p>
+      <ol class="passos" data-passos>
+        <li>Driver submits the form</li>
+        <li>Script reads the spreadsheet every 5 seconds</li>
+        <li>AT command is sent by SMS</li>
+        <li>Tracker updates the odometer</li>
+      </ol>
+      <p class="acoes"><button class="btn" type="button" data-ficha="f-odo">View details</button><a class="btn vazado" href="https://github.com/FabinhoSchramm/real-time-odo-sync" target="_blank" rel="noopener">Code on GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cena dir" id="automacao" data-cena="automacao">
+  <div class="txt">
+    <div class="bloco">
+      <h2>Automation and monitoring</h2>
+      <p class="lead">Recovery and monitoring scripts for the Cllick Solutions tracking servers.</p>
+      <p>After a power outage, services came back without manual intervention. Uptime stayed close to 100%.</p>
+      <ol class="passos" data-passos>
+        <li>Power outage</li>
+        <li>Services restarted in a set order</li>
+        <li>Expired sessions renewed</li>
+        <li>Checks run and alerts sent</li>
+      </ol>
+      <p class="pilha">Python, Bash, cron and Linux</p>
+      <button class="btn" type="button" data-ficha="f-automacao">View details</button>
+    </div>
+  </div>
+</section>
+
+<section class="cena" id="geocode" data-cena="geocode">
+  <div class="txt">
+    <div class="bloco">
+      <h2>Reverse Geocode</h2>
+      <p class="lead">Batch conversion of geographic coordinates into addresses.</p>
+      <p>The program reads Excel spreadsheets with latitude and longitude and produces a report with street, neighborhood, city and postal code. Runs on Windows, Linux and macOS.</p>
+      <p class="pilha">Python, Pandas, Geopy and Nominatim</p>
+      <p class="acoes"><button class="btn" type="button" data-ficha="f-geo">View details</button><a class="btn vazado" href="https://github.com/FabinhoSchramm/reverse_geocode" target="_blank" rel="noopener">Code on GitHub</a></p>
+      <p class="nota">Map: downtown Curitiba, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Building heights are approximate.</p>
+    </div>
+  </div>
+</section>
+
+<div class="folha" id="trajetoria">
+  <section class="faixa">
+    <h2>Experience</h2>
+    <p class="rali"><b>Why a rally car?</b> In rallying, every stage is driven at the limit, chasing the shortest possible time, and nobody wins alone. The driver can only push because they trust the <span class="junto">co-driver</span>, who calls the route, and the team, who get the car ready for the next stage. I work the same way: always moving, learning from every project and trusting the people beside me.</p>
+    <ol class="linha">
+      <li><p class="quando">Since Apr 2026</p><div><h3>Developer, Paraná Forensic Police (Polícia Científica do Paraná)</h3><p>Lead developer of Anúbis, end to end: requirements, architecture, database, API, web interface, Android app and deployment. Leadership of the development team, covering delivery planning and technical guidance.</p></div></li>
+      <li><p class="quando">Aug 2025 to Apr 2026</p><div><h3>Software Development Intern, Paraná Forensic Police</h3><p>Two systems built end to end and in production: S.I.G.M.A, which manages fleet maintenance and fuel and was established by an ordinance in the official gazette, and SinaPSI, which schedules psychiatric examinations and notifies the criminal courts.</p></div></li>
+      <li><p class="quando">Jun 2021 to Dec 2023</p><div><h3>Python Developer, Cllick Solutions</h3><p>Automation of the tracking operation, from identifying the need to running in production: telemetry dashboard, fleet reports for multiple clients, odometer correction over SMS and system recovery after power outages. Reporting time dropped by 70%.</p></div></li>
+      <li><p class="quando">Jun 2020 to May 2022</p><div><h3>Technical Support, Cllick Solutions</h3><p>Remote setup and updates of GNSS trackers and of RPM, OBD, temperature and fatigue sensors, with RFID and satellite communication. Creation of alerts, rules and driver scoring on the tracking platforms.</p></div></li>
+      <li><p class="quando">Jun to Dec 2019</p><div><h3>Electromechanics Intern, Henry Equipamentos Eletrônicos e Sistemas</h3><p>Battery assembly and maintenance, testing of 12 V and 36 V electric motors, component soldering and time clock assembly.</p></div></li>
+      <li><p class="quando">Jun to Dec 2018</p><div><h3>Electromechanics Intern, Sul Equipamentos</h3><p>Backhoe loader assembly, New Holland transmission maintenance, including fault diagnosis and testing, and part machining on a lathe.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="faixa">
+    <h2>Education</h2>
+    <ol class="linha">
+      <li><p class="quando">2025 to 2027</p><div><h3>Technology degree in Systems Analysis and Development, UNINTER</h3><p>Software development, databases, application architecture and project management. Coursework completed, with the certificate expected in February 2027.</p></div></li>
+      <li><p class="quando">2016 to 2019</p><div><h3>Technical diploma in Electromechanics, CEEP Curitiba</h3><p>Industrial automation, sensors, and preventive and corrective maintenance.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="faixa">
+    <h2>Technical skills</h2>
+    <dl class="caixa">
+      <div><dt>End-to-end delivery</dt><dd>Requirements gathering, architecture, data modeling, development, deployment and continued improvement in production</dd></div>
+      <div><dt>Team leadership</dt><dd>Delivery planning, task assignment, technical guidance and code standards for the team</dd></div>
+      <div><dt>Back-end</dt><dd>Python, FastAPI, Flask, Django, Node.js, Express, REST APIs, authentication and role-based permissions</dd></div>
+      <div><dt>Front-end</dt><dd>React 19, JavaScript, TanStack Query, Router and Table, React Hook Form, Zod, Tailwind CSS</dd></div>
+      <div><dt>Data</dt><dd>MongoDB (modeling, aggregations and query optimization), MySQL, Pandas, dashboards and PDF reports</dd></div>
+      <div><dt>Mobile</dt><dd>Android apps with Kotlin and Jetpack Compose</dd></div>
+      <div><dt>Integrations</dt><dd>Google APIs (Gmail, Drive, Sheets and Maps), SMS, OCR and data collection with Playwright</dd></div>
+      <div><dt>Automation and infrastructure</dt><dd>Linux, Bash, cron, Nginx, Git, monitoring and failure recovery</dd></div>
+      <div><dt>Telemetry</dt><dd>GNSS and GPS, OBD-II, RFID, satellite communication, Queclink, Suntech and Teltonika</dd></div>
+    </dl>
+    <p class="estudo"><b>Currently studying:</b> TypeScript, Docker, Kubernetes, microservices, GraphQL, CI/CD with GitHub Actions, AWS and Azure.</p>
+  </section>
+
+  <section class="faixa duas">
+    <div>
+      <h2>Certificates</h2>
+      <ul class="lista">
+        <li><a href="https://www.credly.com/badges/cdae7cee-3e12-4ee4-b0be-5144e0a4b850/public_url" target="_blank" rel="noopener"><b>CRUD Operations in MongoDB</b><span>MongoDB, verifiable on Credly</span></a></li>
+        <li><a href="https://www.credly.com/badges/e20396dd-f2cc-42e3-8d1b-fbf2a338b785/public_url" target="_blank" rel="noopener"><b>MongoDB Query Optimization Techniques</b><span>MongoDB, verifiable on Credly</span></a></li>
+        <li><b>Networking Basics</b><span>Cisco, 2026</span></li>
+        <li><b>SAP S/4HANA Cloud, functional and business areas</b><span>SAP, 2025</span></li>
+        <li><b>Advanced English</b><span>Microcamp</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Other projects</h2>
+      <ul class="lista">
+        <li><b>DIROP e-Protocolo tracking</b><span>For the Operations Directorate of the Paraná Forensic Police. Shows where each case file is, why it was sent and how many days it has been pending, with batch updates and Google Drive API integration</span></li>
+        <li><b>YouTube to MP3</b><span>Python command-line tool to download and convert videos and playlists, filling in title, artist and cover art</span></li>
+        <li><a href="https://github.com/FabinhoSchramm" target="_blank" rel="noopener"><b>GitHub profile</b><span>github.com/FabinhoSchramm</span></a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<section class="cena fim" id="contato" data-cena="contato">
+  <div class="txt">
+    <div class="bloco">
+      <h2>Contact</h2>
+      <p class="lead">End-to-end systems, APIs, integrations and automation. Available remotely, with replies within 24 hours on business days.</p>
+      <p class="acoes">
+        <a class="btn" href="mailto:fabio.schramm.filho@gmail.com?subject=Contact%20from%20your%20portfolio">Send email</a>
+        <a class="btn vazado" href="https://wa.me/5541995197994?text=Hi%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn vazado" href="https://www.linkedin.com/in/fabio-s-49a7322bb" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn vazado" href="https://github.com/FabinhoSchramm" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="copia"><span>fabio.schramm.filho@gmail.com</span> <button type="button" id="copiar">Copy</button></p>
+    </div>
+  </div>
+  <footer>
+    <p>3D car: "Subaru Impreza WRX STi Version VI (GC8)", by <a href="https://skfb.ly/pxxSE">Mona x Supercars</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a>, modified. Driver: adapted from "Animated Red Sports Car with Driver Loop", by <a href="https://sketchfab.com/models/b5c6d3ba98f344c09f56ffd7d0403888">LasquetiSpice</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a>, with a new pose and reduced mesh. Sound: recording of a Ferrari F40 LM by Pole Position Production, Sonniss GDC Game Audio Bundle, edited. Not affiliated with the manufacturer.</p>
+  </footer>
+</section>
+</main>
+
+<div class="painel" id="painel" aria-hidden="true" hidden>
+  <p><b id="vel">0</b> km/h</p>
+  <div class="trilho"><i id="agulha"></i></div>
+  <p><b id="odo">0.000</b> km driven</p>
+</div>
+
+<dialog id="f-custodia" aria-labelledby="t-custodia">
+  <form method="dialog"><button aria-label="Close details">Close</button></form>
+  <h2 id="t-custodia">Anúbis</h2>
+  <ul class="selos"><li>In production</li><li>Current project</li></ul>
+  <p class="lead">Chain of custody, weapons destruction and adverse events</p>
+  <p>Evidence only holds up if you can show who had it, when and in what condition. Anúbis records that path and brings the weapons destruction and adverse event modules under the same login.</p>
+  <h3>Custody</h3>
+  <ul>
+    <li><b>Evidence identity:</b> the code stays with the item from start to finish, even when the seal is replaced</li>
+    <li><b>Permanent history:</b> every movement creates a record that cannot be edited or deleted</li>
+    <li><b>Transfers:</b> PDF form with three signatures, at creation, transport and receipt</li>
+    <li><b>Intake:</b> barcode check of the seals and assignment of the storage location</li>
+    <li><b>Deliveries from other agencies:</b> front desk registration, with OCR reading of the official letter and operator review</li>
+    <li><b>Forensic examination:</b> batch check-out and return, including partial returns, with the examiner in charge identified</li>
+    <li><b>Physical storage:</b> rooms, racks, shelves and boxes, with capacity control and labels</li>
+    <li><b>Android app:</b> evidence lookup and on-site inventory</li>
+  </ul>
+  <h3>SCDA, weapons destruction</h3>
+  <ul>
+    <li>Record of weapons and other materials destroyed by each unit</li>
+    <li>Annual target, monthly statistics and percentage achieved</li>
+    <li>Map of Paraná with the results of each unit</li>
+  </ul>
+  <h3>NEA, adverse event reporting</h3>
+  <ul>
+    <li>Direct integration with <span class="junto">e-Protocolo</span>, the state's digital case filing system</li>
+    <li>Priority board showing the longest-pending reports</li>
+    <li>Comparison between periods and breakdown by unit and staff member</li>
+  </ul>
+  <h3>Development</h3>
+  <ul>
+    <li>Lead developer, responsible for the project end to end and for leading the development team</li>
+    <li>Python API, being migrated from Flask to FastAPI, with MongoDB</li>
+    <li>Failures in external systems do not stop the work: submissions are queued and retried</li>
+    <li>React interface with TanStack Query, Router and Table, and Tailwind CSS</li>
+    <li>Kotlin app with Jetpack Compose</li>
+    <li>Automated tests for the business rules</li>
+  </ul>
+</dialog>
+
+<dialog id="f-sigma" aria-labelledby="t-sigma">
+  <form method="dialog"><button aria-label="Close details">Close</button></form>
+  <h2 id="t-sigma">S.I.G.M.A</h2>
+  <ul class="selos"><li>Officially approved</li><li>In production</li></ul>
+  <p class="lead">Integrated Maintenance and Fuel Management System</p>
+  <p>Officially approved and in use at the Paraná Forensic Police. It answers the questions that matter about the fleet: who has each vehicle, how much fuel it uses, what it costs and when it is due for service.</p>
+  <p>Established by Ordinance No. 043/2026-GAB, published in the state's official gazette (Diário Oficial Executivo) No. 112113, page 77.</p>
+  <h3>Features</h3>
+  <ul>
+    <li><b>Fuel dashboard:</b> liters, cost, distance driven and average consumption of each vehicle</li>
+    <li><b>Maintenance dashboard:</b> services, repair shops and costs, with the full history of each vehicle</li>
+    <li><b>Preventive maintenance alerts:</b> triggered by the odometer and the date of the last service</li>
+    <li><b>Driver's license alerts:</b> notice of upcoming license expiration</li>
+    <li><b>Six-month audit:</b> report with maintenance and fuel history and photos of each vehicle</li>
+    <li><b>Maintenance plans:</b> intervals in kilometers and months, set per model and inherited by all its vehicles</li>
+    <li><b>Loans:</b> calendar with request, approval, pick-up and return, which updates the vehicle's status and odometer</li>
+    <li><b>Reports:</b> PDF by period, unit, fuel type or license plate, and table export to spreadsheets</li>
+    <li><b>Import:</b> batch processing of fuel and maintenance spreadsheets</li>
+  </ul>
+  <h3>Development</h3>
+  <ul>
+    <li>REST API in Node.js and Express, with a React interface</li>
+    <li>Browser caching, with 75% fewer requests when moving between pages</li>
+    <li>Centralized error handling across the API</li>
+    <li>MongoDB data modeling and aggregation queries</li>
+  </ul>
+</dialog>
+
+<dialog id="f-sinapsi" aria-labelledby="t-sinapsi">
+  <form method="dialog"><button aria-label="Close details">Close</button></form>
+  <h2 id="t-sinapsi">SinaPSI</h2>
+  <ul class="selos"><li>In production</li></ul>
+  <p class="lead">Scheduling and tracking of psychiatric examinations</p>
+  <p>Each examination depends on the psychiatrist's schedule, the unit where they work and communication with the courts. SinaPSI handles all three, from booking to report.</p>
+  <h3>Features</h3>
+  <ul>
+    <li><b>Schedule:</b> shows free and busy slots and prevents conflicting bookings</li>
+    <li><b>Time off in lieu:</b> blocks the psychiatrist's slots for the day, with an audit record</li>
+    <li><b>Vacations, holidays and special dates:</b> checked before every booking</li>
+    <li><b>Distribution:</b> automatic, balanced split of examinations by unit, based on psychiatrist availability</li>
+    <li><b>Communication:</b> emails to criminal courts and relevant agencies about scheduling, completion and no-shows, with individual signatures and review before sending</li>
+    <li><b>Outcomes:</b> completed examinations, no-shows and court requests, tracked from request to referral</li>
+    <li><b>Transfers:</b> scheduled change of unit; examinations stay at the original unit until the day before and move to the new one from that date</li>
+    <li><b>Dashboard and reports:</b> scheduled, completed and canceled examinations by unit, with PDF documents</li>
+  </ul>
+  <h3>Development</h3>
+  <ul>
+    <li>Node.js API with a React interface</li>
+    <li>Email delivery through the Gmail API, with retries on network failures</li>
+    <li>MongoDB aggregation queries: the dashboard loads with a single request</li>
+    <li>Data caching and refresh with TanStack Query</li>
+  </ul>
+</dialog>
+
+<dialog id="f-telemetria" aria-labelledby="t-tele">
+  <form method="dialog"><button aria-label="Close details">Close</button></form>
+  <h2 id="t-tele">Telemetry dashboard</h2>
+  <p class="lead">Cllick Solutions, 2021 to 2023</p>
+  <h3>Features</h3>
+  <ul>
+    <li>Interactive charts of consumption, efficiency and usage patterns</li>
+    <li>Pandas pipeline for large volumes of telemetry</li>
+    <li>Automatic reports configured per client</li>
+    <li>Integration of RPM, OBD-II, GPS and temperature sensors</li>
+    <li>Address correction from coordinates, using the Google Maps API</li>
+    <li>Alerts based on configurable telemetry rules</li>
+  </ul>
+  <h3>Results</h3>
+  <ul>
+    <li>70% less time generating reports</li>
+    <li>More accurate vehicle location</li>
+    <li>Multiple clients served at once, with separate dashboards</li>
+  </ul>
+</dialog>
+
+<dialog id="f-odo" aria-labelledby="t-odo">
+  <form method="dialog"><button aria-label="Close details">Close</button></form>
+  <h2 id="t-odo">Real-Time ODO Sync</h2>
+  <p class="lead">Odometer synchronization over SMS</p>
+  <h3>Features</h3>
+  <ul>
+    <li>Reads the form responses in Google Sheets every 5 seconds</li>
+    <li>Identifies the model and SIM card from the license plate</li>
+    <li>Sends the AT command for the model, GV50 or GV55</li>
+    <li>Checks for duplicates before sending</li>
+    <li>Logs the history in MySQL and errors to file and database</li>
+    <li>Restarts automatically after failures</li>
+  </ul>
+  <p class="pilha">Python 3.12, Google Sheets API, OAuth2, gspread, MySQL and Requests</p>
+</dialog>
+
+<dialog id="f-automacao" aria-labelledby="t-auto">
+  <form method="dialog"><button aria-label="Close details">Close</button></form>
+  <h2 id="t-auto">Automation and monitoring</h2>
+  <p class="lead">Cllick Solutions, 2021 to 2023</p>
+  <h3>Features</h3>
+  <ul>
+    <li><b>Logins:</b> bot that renews expired sessions</li>
+    <li><b>Power outages:</b> critical services restarted in the right order</li>
+    <li><b>Odometer:</b> remote correction via web form and SMS</li>
+    <li><b>Maintenance:</b> Bash routines in cron with a CPU limit</li>
+    <li><b>Monitoring:</b> continuous checks with alerts</li>
+  </ul>
+  <h3>Results</h3>
+  <ul>
+    <li>Uptime close to 100%</li>
+    <li>Less manual intervention</li>
+  </ul>
+</dialog>
+
+<dialog id="f-geo" aria-labelledby="t-geo">
+  <form method="dialog"><button aria-label="Close details">Close</button></form>
+  <h2 id="t-geo">Reverse Geocode</h2>
+  <p class="lead">Converting coordinates into addresses</p>
+  <h3>Features</h3>
+  <ul>
+    <li>Processes several Excel files per run</li>
+    <li>Builds street, number, neighborhood, city, state and postal code</li>
+    <li>Handles empty or invalid coordinates and incomplete addresses</li>
+    <li>Saves the report to Documents and opens the folder when done</li>
+    <li>Detects the operating system and removes temporary files</li>
+  </ul>
+  <h3>Use cases</h3>
+  <ul>
+    <li>Vehicle tracking data</li>
+    <li>Route analysis and geographic reports</li>
+  </ul>
+</dialog>
+
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

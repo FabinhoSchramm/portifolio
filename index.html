@@ -1,157 +1,429 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0"
-    />
-    <meta
-      name="description"
-      content="Desenvolvedor Full Stack especializado em automação, sistemas web e telemetria. Estagiário de Desenvolvimento na Polícia Científica do Paraná."
-    />
-    <meta name="theme-color" content="#2563eb" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <title>Bem vindo ao meu portifolio</title>
-    <!-- Script inline para aplicar tema ANTES do CSS carregar -->
-    <script>
-      (function () {
-        const theme = localStorage.getItem("theme") || "light";
-        document.documentElement.setAttribute("data-theme", theme);
-      })();
-    </script>
-    <link rel="stylesheet" href="styles/main.css" />
-  </head>
-  <body>
-    <!-- Header semântico com navbar injetada pelo JavaScript -->
-    <header id="site-header" role="banner">
-      <!-- O script irá inserir a navbar aqui em todas as páginas -->
-      <div id="nav-root"></div>
-    </header>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fabio Schramm, desenvolvedor full stack</title>
+<meta name="description" content="Desenvolvedor full stack em Curitiba. Sistemas de ponta a ponta: gestão, cadeia de custódia, telemetria veicular e automação com Python, Node.js e React.">
+<link rel="canonical" href="https://fabinhoschramm.github.io/portifolio/">
+<link rel="alternate" hreflang="pt-BR" href="https://fabinhoschramm.github.io/portifolio/">
+<link rel="alternate" hreflang="en" href="https://fabinhoschramm.github.io/portifolio/en.html">
+<link rel="alternate" hreflang="x-default" href="https://fabinhoschramm.github.io/portifolio/">
+<meta name="theme-color" content="#c8141d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fabio Schramm, desenvolvedor full stack">
+<meta property="og:description" content="Sistemas de gestão, cadeia de custódia, telemetria veicular e automação. Projetos, experiência e contato.">
+<meta property="og:url" content="https://fabinhoschramm.github.io/portifolio/">
+<meta property="og:image" content="https://fabinhoschramm.github.io/portifolio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/main.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <main id="main-content" role="main">
-      <section class="hero" aria-labelledby="intro-title">
-        <h1 id="intro-title">Desenvolvedor Full Stack</h1>
-        <p class="subtitle">
-          Especializado em automação, sistemas web e soluções de telemetria com
-          Python, Node.js e React.js
-        </p>
-        <div class="cta-buttons">
-          <a href="pages/portifolio.html" class="btn btn-primary"
-            >Ver Projetos</a
-          >
-          <a href="pages/contato.html" class="btn btn-secondary"
-            >Entre em Contato</a
-          >
-        </div>
-      </section>
+<div id="fundo" aria-hidden="true"><output id="gigante">000000</output></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="etiquetas" aria-hidden="true"></div>
 
-      <section id="destaque-projeto" aria-labelledby="destaque-title">
-        <h2 id="destaque-title">Projeto em Destaque</h2>
-        <article class="project-featured">
-          <div class="project-header">
-            <h3>S.I.G.M.A</h3>
-            <span class="project-tag">Full Stack</span>
-          </div>
-          <p class="project-subtitle">
-            Sistema Integrado de Gerenciamento de Manutenção e Abastecimento
-          </p>
+<header class="topo">
+  <a class="marca" href="#inicio">Fabio Schramm</a>
+  <nav aria-label="Principal">
+    <a href="#custodia">Projetos</a>
+    <a href="#trajetoria">Trajetória</a>
+    <a href="#contato">Contato</a>
+    <a id="idioma" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+  </nav>
+  <button id="motor" type="button" title="Passeio guiado, com som" data-volta aria-pressed="false" hidden><span>Iniciar tour</span></button>
+</header>
 
-          <div class="project-description">
-            <p>
-              Sistema corporativo para gestão integrada de frota veicular,
-              desenvolvido para otimizar o controle de abastecimento e
-              manutenção de veículos da instituição.
-            </p>
+<main id="conteudo">
 
-            <h4>Principais Funcionalidades</h4>
-            <ul class="features-list">
-              <li>
-                <strong>Gestão de Frota:</strong> Controle completo de veículos
-                (VTR) com cadastro, edição e upload de fotos
-              </li>
-              <li>
-                <strong>Sistema de Empréstimo:</strong> Solicitação e aprovação
-                de empréstimo de veículos entre unidades
-              </li>
-              <li>
-                <strong>Controle por UETC:</strong> Cada usuário visualiza
-                apenas os dados de sua unidade específica
-              </li>
-              <li>
-                <strong>Níveis de Acesso:</strong> Sistema hierárquico com
-                permissões diferenciadas por cargo
-              </li>
-              <li>
-                <strong>Manutenção Preventiva e Corretiva:</strong> Controle
-                completo com status em tempo real
-              </li>
-              <li>
-                <strong>Planos Personalizados:</strong> Criação de pacotes de
-                manutenção customizados por administradores
-              </li>
-              <li>
-                <strong>Análise de Eficiência:</strong> Cálculo automático de
-                eficiência de combustível e custos de manutenção por família de
-                veículos
-              </li>
-              <li>
-                <strong>Importação de Dados:</strong> Upload de arquivos com
-                processamento automatizado via Python/Pandas
-              </li>
-              <li>
-                <strong>Relatórios e Dashboards:</strong> Visualização de dados
-                com gráficos e relatórios personalizados
-              </li>
-            </ul>
+<section class="cena hero" id="inicio" data-cena="inicio">
+  <h1><span>Fabio</span> <span>Schramm</span></h1>
+  <div class="txt">
+    <div class="bloco">
+      <p class="lead">Desenvolvedor full stack em Curitiba. Principal responsável pelo Anúbis, da Polícia Científica do Paraná: projeto, desenvolvimento e coordenação da equipe.</p>
+      <p class="mote">Em constante movimento, como no rali.</p>
+      <p class="acoes"><a class="btn" href="#custodia">Ver projetos</a><a class="btn vazado" href="#contato">Entrar em contato</a></p>
+    </div>
+  </div>
+</section>
 
-            <h4>Stack Tecnológica</h4>
-            <div class="tech-stack">
-              <span class="tech-badge">Node.js</span>
-              <span class="tech-badge">Express</span>
-              <span class="tech-badge">MongoDB</span>
-              <span class="tech-badge">JWT</span>
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">Pandas</span>
-              <span class="tech-badge">REST API</span>
-            </div>
-          </div>
+<section class="cena" id="custodia" data-cena="custodia">
+  <div class="txt">
+    <div class="bloco">
+      <ul class="selos"><li>Em produção</li><li>Projeto atual</li></ul>
+      <h2>Anúbis</h2>
+      <p class="lead">Sistema de cadeia de custódia, destruição bélica e notificação de eventos adversos da Polícia Científica do Paraná.</p>
+      <p>Cada vestígio tem histórico permanente: quem recebeu, quem retirou, onde está guardado, com qual lacre e número de vestígio. Sou o principal responsável pelo sistema, do projeto à coordenação da equipe de desenvolvimento.</p>
+      <ul class="pontos">
+        <li><b>Custódia:</b> remessas assinadas da origem ao destino</li>
+        <li><b>SCDA:</b> controle de destruição bélica</li>
+        <li><b>NEA:</b> eventos adversos, integrado ao <span class="junto">e-Protocolo</span></li>
+      </ul>
+      <p class="pilha">Python, FastAPI, MongoDB, React e Kotlin</p>
+      <button class="btn" type="button" data-ficha="f-custodia">Ver detalhes</button>
+    </div>
+  </div>
+</section>
 
-          <a href="pages/portifolio.html" class="btn btn-primary"
-            >Ver Mais Projetos</a
-          >
-        </article>
-      </section>
+<section class="cena" id="sigma" data-cena="sigma">
+  <div class="txt">
+    <div class="bloco">
+      <ul class="selos"><li>Homologado</li><li>Em produção</li></ul>
+      <h2>S.I.G.M.A</h2>
+      <p class="lead">Sistema Integrado de Gestão de Manutenção e Abastecimento.</p>
+      <p>Gestão da frota da Polícia Científica do Paraná, instituída pela Portaria nº 043/2026-GAB. Desenvolvido de ponta a ponta, dos requisitos à implantação.</p>
+      <ul class="pontos">
+        <li>Dashboards de abastecimento e manutenção</li>
+        <li>Alertas de manutenção preventiva e de CNH</li>
+        <li>Empréstimo de viaturas com aprovação</li>
+      </ul>
+      <p class="pilha">Node.js, Express, MongoDB e React</p>
+      <button class="btn" type="button" data-ficha="f-sigma">Ver detalhes</button>
+    </div>
+  </div>
+</section>
 
-      <section id="skills-preview" aria-labelledby="skills-title">
-        <h2 id="skills-title">Competências Principais</h2>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>Backend</h3>
-            <p>Node.js, Express, Python, REST APIs, JWT, MongoDB</p>
-          </div>
-          <div class="skill-card">
-            <h3>Frontend</h3>
-            <p>React, HTML5, CSS3, JavaScript, Responsive Design</p>
-          </div>
-          <div class="skill-card">
-            <h3>Dados</h3>
-            <p>MongoDB, Pandas, Data Processing, Analytics</p>
-          </div>
-          <div class="skill-card">
-            <h3>DevOps</h3>
-            <p>Git, GitHub, API Development, System Integration</p>
-          </div>
-        </div>
-      </section>
-    </main>
+<section class="cena" id="sinapsi" data-cena="sinapsi">
+  <div class="txt">
+    <div class="bloco">
+      <ul class="selos"><li>Em produção</li></ul>
+      <h2>SinaPSI</h2>
+      <p class="lead">Sistema de agendamento de exames psiquiátricos da Polícia Científica do Paraná.</p>
+      <p>Marca cada exame respeitando a agenda e as compensações dos psiquiatras e avisa por e-mail as varas criminais e os órgãos competentes. Desenvolvido de ponta a ponta.</p>
+      <ul class="pontos">
+        <li>Distribuição automática entre os psiquiatras</li>
+        <li>Compensação de agenda, férias e feriados</li>
+        <li>Avisos por e-mail em cada etapa</li>
+      </ul>
+      <ul class="legenda" aria-label="Cores da agenda"><li>Agendado</li><li>Concluído</li><li>Não compareceu</li></ul>
+      <p class="pilha">Node.js, MongoDB, React e TanStack Query</p>
+      <button class="btn" type="button" data-ficha="f-sinapsi">Ver detalhes</button>
+    </div>
+  </div>
+</section>
 
-    <footer id="site-footer" role="contentinfo">
-      <p>© <span id="ano">2025</span></p>
-    </footer>
+<section class="cena dir" id="telemetria" data-cena="telemetria">
+  <div class="txt">
+    <div class="bloco">
+      <h2>Dashboard de telemetria</h2>
+      <p class="lead">Painel web com dados de RPM, OBD-II, GPS e temperatura das frotas atendidas pela Cllick Solutions.</p>
+      <p>Desenvolvido de ponta a ponta, da coleta dos dados ao painel. O processamento e a emissão dos relatórios, antes manuais, passaram a ser automáticos.</p>
+      <p class="numero"><b>70%</b> de redução no tempo de emissão de relatórios</p>
+      <p class="pilha">Django, Pandas, Chart.js, MySQL e Google Maps API</p>
+      <button class="btn" type="button" data-ficha="f-telemetria">Ver detalhes</button>
+    </div>
+  </div>
+</section>
 
-    <script src="js/main.js"></script>
-  </body>
+<section class="cena" id="odometro" data-cena="odometro">
+  <div class="txt">
+    <div class="bloco">
+      <h2>Real-Time ODO Sync</h2>
+      <p class="lead">Correção remota do odômetro de rastreadores veiculares por SMS.</p>
+      <p>Os modelos GV50 e GV55 perdiam o sinal GSM durante a rota e registravam a quilometragem errada. O script lê o valor informado pelo motorista e reconfigura o aparelho.</p>
+      <ol class="passos" data-passos>
+        <li>Motorista envia o formulário</li>
+        <li>Script lê a planilha a cada 5 segundos</li>
+        <li>Comando AT é enviado por SMS</li>
+        <li>Rastreador atualiza o odômetro</li>
+      </ol>
+      <p class="acoes"><button class="btn" type="button" data-ficha="f-odo">Ver detalhes</button><a class="btn vazado" href="https://github.com/FabinhoSchramm/real-time-odo-sync" target="_blank" rel="noopener">Código no GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cena dir" id="automacao" data-cena="automacao">
+  <div class="txt">
+    <div class="bloco">
+      <h2>Automação e monitoramento</h2>
+      <p class="lead">Scripts de recuperação e monitoramento dos servidores de rastreamento da Cllick Solutions.</p>
+      <p>Após uma queda de energia, os serviços eram restabelecidos sem intervenção manual. A disponibilidade ficou próxima de 100%.</p>
+      <ol class="passos" data-passos>
+        <li>Queda de energia</li>
+        <li>Reinício dos serviços em ordem definida</li>
+        <li>Renovação das sessões expiradas</li>
+        <li>Verificação e envio de alertas</li>
+      </ol>
+      <p class="pilha">Python, Bash, cron e Linux</p>
+      <button class="btn" type="button" data-ficha="f-automacao">Ver detalhes</button>
+    </div>
+  </div>
+</section>
+
+<section class="cena" id="geocode" data-cena="geocode">
+  <div class="txt">
+    <div class="bloco">
+      <h2>Reverse Geocode</h2>
+      <p class="lead">Conversão em lote de coordenadas geográficas em endereços.</p>
+      <p>O programa lê planilhas do Excel com latitude e longitude e gera um relatório com rua, bairro, cidade e CEP. Funciona em Windows, Linux e macOS.</p>
+      <p class="pilha">Python, Pandas, Geopy e Nominatim</p>
+      <p class="acoes"><button class="btn" type="button" data-ficha="f-geo">Ver detalhes</button><a class="btn vazado" href="https://github.com/FabinhoSchramm/reverse_geocode" target="_blank" rel="noopener">Código no GitHub</a></p>
+      <p class="nota">Mapa: centro de Curitiba, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Altura dos prédios aproximada.</p>
+    </div>
+  </div>
+</section>
+
+<div class="folha" id="trajetoria">
+  <section class="faixa">
+    <h2>Trajetória</h2>
+    <p class="rali"><b>Por que um carro de rali?</b> No rali, cada prova é corrida no limite, em busca do menor tempo possível, e ninguém vence sozinho. O piloto só acelera porque confia no navegador, que indica o caminho, e na equipe, que prepara o carro para a próxima prova. Trabalho do mesmo jeito: em constante movimento, aprendendo a cada projeto e confiando em quem está ao meu lado.</p>
+    <ol class="linha">
+      <li><p class="quando">Desde abr. 2026</p><div><h3>Desenvolvedor, Polícia Científica do Paraná</h3><p>Principal responsável pelo Anúbis, de ponta a ponta: requisitos, arquitetura, banco de dados, API, interface web, aplicativo Android e implantação. Coordenação da equipe de desenvolvimento, com organização das entregas e orientação técnica.</p></div></li>
+      <li><p class="quando">Ago. 2025 a abr. 2026</p><div><h3>Estágio em desenvolvimento, Polícia Científica do Paraná</h3><p>Dois sistemas criados de ponta a ponta e em produção: o S.I.G.M.A, que gere a manutenção e o abastecimento da frota e foi instituído por portaria no Diário Oficial, e o SinaPSI, que agenda exames psiquiátricos e comunica as varas criminais.</p></div></li>
+      <li><p class="quando">Jun. 2021 a dez. 2023</p><div><h3>Desenvolvedor Python, Cllick Solutions</h3><p>Automação da operação de rastreamento, do levantamento da necessidade à execução em produção: dashboard de telemetria, relatórios de frota para vários clientes, correção de hodômetro por SMS e retomada dos sistemas após queda de energia. O tempo de emissão de relatórios caiu 70%.</p></div></li>
+      <li><p class="quando">Jun. 2020 a maio 2022</p><div><h3>Suporte técnico, Cllick Solutions</h3><p>Configuração e atualização remota de rastreadores GNSS, sensores de RPM, OBD, temperatura e fadiga com RFID e comunicação via satélite. Criação de alertas, regras e pontuação de motoristas nas plataformas de rastreamento.</p></div></li>
+      <li><p class="quando">Jun. a dez. 2019</p><div><h3>Estágio em eletromecânica, Henry Equipamentos Eletrônicos e Sistemas</h3><p>Montagem e manutenção de baterias, testes em motores elétricos de 12 V e 36 V, soldagem de componentes e montagem de relógios de ponto.</p></div></li>
+      <li><p class="quando">Jun. a dez. 2018</p><div><h3>Estágio em eletromecânica, Sul Equipamentos</h3><p>Montagem de retroescavadeiras, manutenção de transmissões New Holland, com diagnóstico de falhas e testes, e fabricação de peça em torno mecânico.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="faixa">
+    <h2>Formação</h2>
+    <ol class="linha">
+      <li><p class="quando">2025 a 2027</p><div><h3>Tecnólogo em Análise e Desenvolvimento de Sistemas, UNINTER</h3><p>Desenvolvimento de software, bancos de dados, arquitetura de aplicações e gestão de projetos. Curso finalizado, com certificado previsto para fevereiro de 2027.</p></div></li>
+      <li><p class="quando">2016 a 2019</p><div><h3>Técnico em Eletromecânica, CEEP Curitiba</h3><p>Automação industrial, sensores e manutenção preventiva e corretiva.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="faixa">
+    <h2>Competências técnicas</h2>
+    <dl class="caixa">
+      <div><dt>Projeto de ponta a ponta</dt><dd>Levantamento de requisitos, arquitetura, modelagem de dados, desenvolvimento, implantação e evolução em produção</dd></div>
+      <div><dt>Coordenação de equipe</dt><dd>Organização de entregas, distribuição de tarefas, orientação técnica e padrões de código para a equipe</dd></div>
+      <div><dt>Back-end</dt><dd>Python, FastAPI, Flask, Django, Node.js, Express, APIs REST, autenticação e permissões por perfil</dd></div>
+      <div><dt>Front-end</dt><dd>React 19, JavaScript, TanStack Query, Router e Table, React Hook Form, Zod, Tailwind CSS</dd></div>
+      <div><dt>Dados</dt><dd>MongoDB (modelagem, agregações e otimização de consultas), MySQL, Pandas, dashboards e relatórios em PDF</dd></div>
+      <div><dt>Mobile</dt><dd>Aplicativos Android com Kotlin e Jetpack Compose</dd></div>
+      <div><dt>Integrações</dt><dd>APIs do Google (Gmail, Drive, Sheets e Maps), SMS, OCR e coleta de dados com Playwright</dd></div>
+      <div><dt>Automação e infraestrutura</dt><dd>Linux, Bash, cron, Nginx, Git, monitoramento e recuperação após falhas</dd></div>
+      <div><dt>Telemetria</dt><dd>GNSS e GPS, OBD-II, RFID, comunicação via satélite, Queclink, Suntech e Teltonika</dd></div>
+    </dl>
+    <p class="estudo"><b>Em estudo:</b> TypeScript, Docker, Kubernetes, microsserviços, GraphQL, CI/CD com GitHub Actions, AWS e Azure.</p>
+  </section>
+
+  <section class="faixa duas">
+    <div>
+      <h2>Certificados</h2>
+      <ul class="lista">
+        <li><a href="https://www.credly.com/badges/cdae7cee-3e12-4ee4-b0be-5144e0a4b850/public_url" target="_blank" rel="noopener"><b>CRUD Operations in MongoDB</b><span>MongoDB, verificável no Credly</span></a></li>
+        <li><a href="https://www.credly.com/badges/e20396dd-f2cc-42e3-8d1b-fbf2a338b785/public_url" target="_blank" rel="noopener"><b>MongoDB Query Optimization Techniques</b><span>MongoDB, verificável no Credly</span></a></li>
+        <li><b>Networking Basics</b><span>Cisco, 2026</span></li>
+        <li><b>SAP S/4HANA Cloud, áreas funcionais e de negócio</b><span>SAP, 2025</span></li>
+        <li><b>Inglês avançado</b><span>Microcamp</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Outros projetos</h2>
+      <ul class="lista">
+        <li><b>Controle de e-Protocolos da DIROP</b><span>Para a Direção Operacional da Polícia Científica do Paraná. Mostra onde está cada protocolo, o motivo do envio e há quantos dias tramita, com atualização em lote e integração à API do Google Drive</span></li>
+        <li><b>YouTube to MP3</b><span>Ferramenta de linha de comando em Python para baixar e converter vídeos e playlists, com preenchimento de título, artista e capa</span></li>
+        <li><a href="https://github.com/FabinhoSchramm" target="_blank" rel="noopener"><b>Perfil no GitHub</b><span>github.com/FabinhoSchramm</span></a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<section class="cena fim" id="contato" data-cena="contato">
+  <div class="txt">
+    <div class="bloco">
+      <h2>Contato</h2>
+      <p class="lead">Sistemas de ponta a ponta, APIs, integrações e automação. Atendimento remoto, com resposta em até 24 horas nos dias úteis.</p>
+      <p class="acoes">
+        <a class="btn" href="mailto:fabio.schramm.filho@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">Enviar e-mail</a>
+        <a class="btn vazado" href="https://wa.me/5541995197994?text=Ol%C3%A1%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn vazado" href="https://www.linkedin.com/in/fabio-s-49a7322bb" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn vazado" href="https://github.com/FabinhoSchramm" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="copia"><span>fabio.schramm.filho@gmail.com</span> <button type="button" id="copiar">Copiar</button></p>
+    </div>
+  </div>
+  <footer>
+    <p>Carro 3D: "Subaru Impreza WRX STi Version VI (GC8)", de <a href="https://skfb.ly/pxxSE">Mona x Supercars</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>, modificado. Piloto: adaptado de "Animated Red Sports Car with Driver Loop", de <a href="https://sketchfab.com/models/b5c6d3ba98f344c09f56ffd7d0403888">LasquetiSpice</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>, com nova pose e malha reduzida. Som: gravação de uma Ferrari F40 LM, de Pole Position Production, Sonniss GDC Game Audio Bundle, editada. Sem vínculo com a fabricante.</p>
+  </footer>
+</section>
+</main>
+
+<div class="painel" id="painel" aria-hidden="true" hidden>
+  <p><b id="vel">0</b> km/h</p>
+  <div class="trilho"><i id="agulha"></i></div>
+  <p><b id="odo">0,000</b> km rodados</p>
+</div>
+
+<dialog id="f-custodia" aria-labelledby="t-custodia">
+  <form method="dialog"><button aria-label="Fechar detalhes">Fechar</button></form>
+  <h2 id="t-custodia">Anúbis</h2>
+  <ul class="selos"><li>Em produção</li><li>Projeto atual</li></ul>
+  <p class="lead">Cadeia de custódia, destruição bélica e eventos adversos</p>
+  <p>A validade de uma prova depende de saber quem esteve com ela, quando e em que condições. O Anúbis registra esse percurso e reúne, com o mesmo acesso, os módulos de destruição bélica e de eventos adversos.</p>
+  <h3>Custódia</h3>
+  <ul>
+    <li><b>Identidade do vestígio:</b> o código acompanha o material do início ao fim, mesmo quando o lacre é trocado</li>
+    <li><b>Histórico permanente:</b> cada movimentação gera um registro que não pode ser editado nem apagado</li>
+    <li><b>Remessas:</b> guia em PDF com três assinaturas, na criação, no transporte e no recebimento</li>
+    <li><b>Protocolo:</b> conferência dos lacres por código de barras e definição do local de guarda</li>
+    <li><b>Entrega por outros órgãos:</b> cadastro no balcão, com leitura do ofício por OCR e revisão do operador</li>
+    <li><b>Perícia:</b> retirada e devolução em lote, inclusive parcial, com o perito responsável identificado</li>
+    <li><b>Estrutura física:</b> salas, estantes, prateleiras e caixas, com controle de capacidade e etiquetas</li>
+    <li><b>Aplicativo Android:</b> consulta de vestígios e inventário em campo</li>
+  </ul>
+  <h3>SCDA, destruição bélica</h3>
+  <ul>
+    <li>Registro das armas e dos demais materiais destruídos por unidade</li>
+    <li>Meta anual, estatísticas mensais e percentual atingido</li>
+    <li>Mapa do Paraná com o resultado de cada unidade</li>
+  </ul>
+  <h3>NEA, notificação de eventos adversos</h3>
+  <ul>
+    <li>Integração direta com o <span class="junto">e-Protocolo</span></li>
+    <li>Painel de prioridades, com as notificações há mais tempo em trâmite</li>
+    <li>Comparação entre períodos e distribuição por unidade e servidor</li>
+  </ul>
+  <h3>Desenvolvimento</h3>
+  <ul>
+    <li>Principal responsável pelo projeto, de ponta a ponta, e pela coordenação da equipe de desenvolvimento</li>
+    <li>API em Python, em migração de Flask para FastAPI, com MongoDB</li>
+    <li>Falhas em sistemas externos não interrompem o trabalho: o envio fica em fila e é refeito</li>
+    <li>Interface em React com TanStack Query, Router e Table e Tailwind CSS</li>
+    <li>Aplicativo em Kotlin com Jetpack Compose</li>
+    <li>Testes automatizados das regras de negócio</li>
+  </ul>
+</dialog>
+
+<dialog id="f-sigma" aria-labelledby="t-sigma">
+  <form method="dialog"><button aria-label="Fechar detalhes">Fechar</button></form>
+  <h2 id="t-sigma">S.I.G.M.A</h2>
+  <ul class="selos"><li>Homologado</li><li>Em produção</li></ul>
+  <p class="lead">Sistema Integrado de Gestão de Manutenção e Abastecimento</p>
+  <p>Sistema homologado e em uso na Polícia Científica do Paraná. Reúne o que é preciso saber sobre a frota: quem está com cada viatura, quanto ela consome, quanto custa e quando deve parar para revisão.</p>
+  <p>Instituído pela Portaria nº 043/2026-GAB, publicada no Diário Oficial Executivo nº 112113, página 77.</p>
+  <h3>Funcionalidades</h3>
+  <ul>
+    <li><b>Dashboard de abastecimento:</b> litros, valores, quilômetros rodados e consumo médio de cada viatura</li>
+    <li><b>Dashboard de manutenção:</b> serviços, estabelecimentos e custos, com o histórico completo de cada viatura</li>
+    <li><b>Alertas de manutenção preventiva:</b> gerados pelo odômetro e pela data do último serviço</li>
+    <li><b>Alertas de CNH:</b> aviso de vencimento da habilitação dos condutores</li>
+    <li><b>Auditoria semestral:</b> relatório com histórico de manutenção, abastecimento e fotos de cada viatura</li>
+    <li><b>Planos de manutenção:</b> intervalos em quilômetros e meses definidos por modelo e herdados por todas as viaturas dele</li>
+    <li><b>Empréstimos:</b> calendário com pedido, aprovação, retirada e devolução, que atualiza a situação e o odômetro da viatura</li>
+    <li><b>Relatórios:</b> PDF por período, unidade, combustível ou placa e exportação das tabelas para planilha</li>
+    <li><b>Importação:</b> planilhas de abastecimento e manutenção processadas em lote</li>
+  </ul>
+  <h3>Desenvolvimento</h3>
+  <ul>
+    <li>API REST em Node.js e Express, com interface em React</li>
+    <li>Cache no navegador, com 75% menos requisições na navegação entre páginas</li>
+    <li>Tratamento de erros centralizado em toda a API</li>
+    <li>Modelagem e consultas agregadas em MongoDB</li>
+  </ul>
+</dialog>
+
+<dialog id="f-sinapsi" aria-labelledby="t-sinapsi">
+  <form method="dialog"><button aria-label="Fechar detalhes">Fechar</button></form>
+  <h2 id="t-sinapsi">SinaPSI</h2>
+  <ul class="selos"><li>Em produção</li></ul>
+  <p class="lead">Agendamento e acompanhamento de exames psiquiátricos</p>
+  <p>Cada exame depende da agenda do psiquiatra, da unidade em que ele atende e da comunicação com a Justiça. O SinaPSI cuida das três partes, da marcação ao relatório.</p>
+  <h3>Funcionalidades</h3>
+  <ul>
+    <li><b>Agenda:</b> mostra horários livres e ocupados e impede marcação em conflito</li>
+    <li><b>Compensação de agenda:</b> bloqueia os horários do psiquiatra no dia, com registro para auditoria</li>
+    <li><b>Férias, feriados e datas especiais:</b> considerados antes de cada marcação</li>
+    <li><b>Distribuição:</b> divisão automática e equilibrada dos exames por unidade, conforme a disponibilidade dos psiquiatras</li>
+    <li><b>Comunicação:</b> e-mails às varas criminais e aos órgãos competentes sobre agendamento, conclusão e não comparecimento, com assinatura individual e revisão antes do envio</li>
+    <li><b>Resultados:</b> exame realizado, não comparecimento e solicitações da vara, com rastreio do pedido ao encaminhamento</li>
+    <li><b>Transferências:</b> mudança de unidade programada; até a véspera os exames ficam na origem e, a partir da data, no destino</li>
+    <li><b>Painel e relatórios:</b> exames agendados, concluídos e cancelados por unidade, com documentos em PDF</li>
+  </ul>
+  <h3>Desenvolvimento</h3>
+  <ul>
+    <li>API em Node.js, com interface em React</li>
+    <li>Envio pela API do Gmail, com nova tentativa em falhas de rede</li>
+    <li>Consultas agregadas em MongoDB: o painel carrega com uma única requisição</li>
+    <li>Cache e atualização dos dados com TanStack Query</li>
+  </ul>
+</dialog>
+
+<dialog id="f-telemetria" aria-labelledby="t-tele">
+  <form method="dialog"><button aria-label="Fechar detalhes">Fechar</button></form>
+  <h2 id="t-tele">Dashboard de telemetria</h2>
+  <p class="lead">Cllick Solutions, 2021 a 2023</p>
+  <h3>Funcionalidades</h3>
+  <ul>
+    <li>Gráficos interativos de consumo, eficiência e padrão de uso</li>
+    <li>Pipeline com Pandas para grandes volumes de telemetria</li>
+    <li>Relatórios automáticos configurados por cliente</li>
+    <li>Integração de sensores de RPM, OBD-II, GPS e temperatura</li>
+    <li>Correção de endereços a partir das coordenadas, com Google Maps API</li>
+    <li>Alertas por regras de telemetria configuráveis</li>
+  </ul>
+  <h3>Resultados</h3>
+  <ul>
+    <li>70% menos tempo na geração de relatórios</li>
+    <li>Maior precisão na localização dos veículos</li>
+    <li>Atendimento simultâneo de vários clientes, com painéis separados</li>
+  </ul>
+</dialog>
+
+<dialog id="f-odo" aria-labelledby="t-odo">
+  <form method="dialog"><button aria-label="Fechar detalhes">Fechar</button></form>
+  <h2 id="t-odo">Real-Time ODO Sync</h2>
+  <p class="lead">Sincronização de odômetros por SMS</p>
+  <h3>Funcionalidades</h3>
+  <ul>
+    <li>Lê as respostas do formulário no Google Sheets a cada 5 segundos</li>
+    <li>Identifica o modelo e o SIM card pela placa do veículo</li>
+    <li>Envia o comando AT correspondente ao modelo, GV50 ou GV55</li>
+    <li>Verifica duplicidade antes do envio</li>
+    <li>Registra o histórico no MySQL e os erros em arquivo e banco</li>
+    <li>Reinicia automaticamente após falhas</li>
+  </ul>
+  <p class="pilha">Python 3.12, Google Sheets API, OAuth2, gspread, MySQL e Requests</p>
+</dialog>
+
+<dialog id="f-automacao" aria-labelledby="t-auto">
+  <form method="dialog"><button aria-label="Fechar detalhes">Fechar</button></form>
+  <h2 id="t-auto">Automação e monitoramento</h2>
+  <p class="lead">Cllick Solutions, 2021 a 2023</p>
+  <h3>Funcionalidades</h3>
+  <ul>
+    <li><b>Logins:</b> bot que revalida sessões expiradas</li>
+    <li><b>Quedas de energia:</b> serviços críticos reiniciados na ordem correta</li>
+    <li><b>Odômetro:</b> correção remota por formulário web e SMS</li>
+    <li><b>Manutenção:</b> rotinas Bash no cron com limite de CPU</li>
+    <li><b>Monitoramento:</b> verificação contínua com alertas</li>
+  </ul>
+  <h3>Resultados</h3>
+  <ul>
+    <li>Disponibilidade próxima de 100%</li>
+    <li>Redução da intervenção manual</li>
+  </ul>
+</dialog>
+
+<dialog id="f-geo" aria-labelledby="t-geo">
+  <form method="dialog"><button aria-label="Fechar detalhes">Fechar</button></form>
+  <h2 id="t-geo">Reverse Geocode</h2>
+  <p class="lead">Conversão de coordenadas em endereços</p>
+  <h3>Funcionalidades</h3>
+  <ul>
+    <li>Processa vários arquivos Excel por execução</li>
+    <li>Monta rua, número, bairro, cidade, estado e CEP</li>
+    <li>Trata coordenadas vazias, inválidas e endereços incompletos</li>
+    <li>Salva o relatório em Documentos e abre a pasta ao terminar</li>
+    <li>Detecta o sistema operacional e remove os arquivos temporários</li>
+  </ul>
+  <h3>Aplicações</h3>
+  <ul>
+    <li>Dados de rastreamento veicular</li>
+    <li>Análise de rotas e relatórios geográficos</li>
+  </ul>
+</dialog>
+
+<script type="module" src="js/site.js"></script>
+</body>
 </html>
