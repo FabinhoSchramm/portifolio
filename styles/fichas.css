@@ -1,0 +1,64 @@
+dialog {
+  width: min(100%, 680px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border: 0;
+  padding: 24px clamp(20px, 4vw, 48px) 48px;
+  background: #fff;
+  color: var(--preto);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #0009;
+}
+dialog form {
+  display: flex;
+  justify-content: flex-end;
+  position: sticky;
+  top: 0;
+}
+dialog form button {
+  font:
+    700 16px Archivo,
+    sans-serif;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 0;
+  background: var(--preto);
+  color: #fff;
+  cursor: pointer;
+}
+dialog h2 {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 18px 0 12px;
+}
+dialog h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 32px 0 6px;
+}
+dialog li {
+  padding: 10px 0;
+  border-top: 1px solid #0003;
+}
+dialog .pilha {
+  margin-top: 24px;
+}
+
+dialog .selos {
+  margin: 0 0 16px;
+}
+dialog .lead + p {
+  margin-top: 12px;
+}
+dialog h3 + p {
+  margin-bottom: 12px;
+}

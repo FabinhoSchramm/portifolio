@@ -1,0 +1,423 @@
+.cena {
+  position: relative;
+  height: 210vh;
+  height: 210lvh;
+  color: #fff;
+}
+.txt {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 84px var(--margem) 84px;
+  pointer-events: none;
+}
+.txt > * {
+  pointer-events: auto;
+}
+/* camada própria o tempo todo: sem isso o texto treme quando começa e termina de esmaecer */
+.gl .txt {
+  will-change: opacity;
+}
+.gl .hero h1 {
+  will-change: transform, opacity;
+}
+.bloco {
+  width: min(100%, 29rem);
+}
+.dir .txt {
+  justify-content: flex-end;
+}
+.cena h2 {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(38px, 3.8vw, 60px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.cena .bloco > * + * {
+  margin-top: 18px;
+}
+.cena .bloco > h2 + * {
+  margin-top: 20px;
+}
+.pontos li {
+  padding: 9px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.pontos li:last-child {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.cena .selos + h2 {
+  margin-top: 14px;
+}
+.nota {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.numero {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  line-height: 1.25;
+}
+.numero b {
+  flex: none;
+  font-size: clamp(60px, 6.4vw, 96px);
+  font-weight: 900;
+  font-stretch: 112%;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  color: #ffd21f;
+}
+.passos {
+  counter-reset: p;
+}
+.passos li {
+  counter-increment: p;
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 7px 0;
+  font-weight: 600;
+}
+.passos li::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid;
+  transform: translateY(1px);
+}
+.passos li.ok::before {
+  background: currentColor;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero {
+  height: 170vh;
+  height: 170lvh;
+}
+.hero h1 {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 0;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.045em;
+  line-height: 0.79;
+}
+.hero h1 span {
+  position: absolute;
+  white-space: nowrap;
+}
+.hero h1 span:first-child {
+  left: calc(var(--margem) - 0.05em);
+  top: 88px;
+  font-size: min(13.6vw, 23vh);
+  font-stretch: 112%;
+}
+.hero h1 span:last-child {
+  left: calc(var(--margem) - 0.06em);
+  top: calc(88px + min(11.6vw, 19.6vh));
+  font-size: min(17.3vw, 34vh);
+  font-stretch: 100%;
+}
+.hero .txt {
+  align-items: flex-end;
+}
+.hero .bloco {
+  width: min(100%, 25rem);
+}
+
+#sigma,
+#odometro {
+  color: var(--preto);
+}
+#sigma .btn,
+#odometro .btn:not(.vazado) {
+  background: var(--preto);
+  border-color: var(--preto);
+  color: #fff;
+}
+#odometro .btn.vazado {
+  border-color: var(--preto);
+}
+.fim {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.fim .txt {
+  position: relative;
+  flex: 1;
+  height: auto;
+  padding-bottom: 32px;
+}
+.fim h2 {
+  font-size: clamp(46px, 7vw, 104px);
+}
+.fim footer {
+  padding: 0 var(--margem) 84px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.fim footer p {
+  max-width: 46rem;
+}
+.copia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.copia button {
+  font:
+    700 16px Archivo,
+    sans-serif;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  min-height: 44px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.mote {
+  font-weight: 800;
+  font-size: 17px;
+}
+.legenda {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.legenda li::before {
+  content: "";
+  width: 18px;
+  height: 10px;
+  background: #f4f6f5;
+}
+.legenda li:nth-child(2)::before {
+  background: #ffd21f;
+}
+.legenda li:nth-child(3)::before {
+  background: var(--preto);
+}
+
+/* etiquetas presas ao carro */
+.et {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+}
+.et i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2px;
+  height: var(--h);
+  background: currentColor;
+}
+.et i::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.et p {
+  position: absolute;
+  left: -1px;
+  bottom: var(--h);
+  background: #fff;
+  color: var(--preto);
+  padding: 7px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.et p b {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+}
+.et.esq p {
+  left: auto;
+  right: -1px;
+}
+.et.livre i,
+.et.uso i,
+.et.oficina i {
+  color: var(--preto);
+}
+.et.oficina p {
+  background: var(--vermelho);
+  color: #fff;
+}
+.et.uso p {
+  background: var(--preto);
+  color: #fff;
+}
+
+/* sem 3D cada cena leva a própria cor */
+html:not(.gl) .cena {
+  height: auto;
+}
+html:not(.gl) .cena .txt {
+  position: relative;
+  height: auto;
+  min-height: 80vh;
+}
+html:not(.gl) #inicio .txt {
+  min-height: 100vh;
+}
+html:not(.gl) #custodia {
+  background: #10233f;
+}
+html:not(.gl) #sigma {
+  background: #dfe3e8;
+}
+html:not(.gl) #sinapsi {
+  background: #1b7553;
+}
+html:not(.gl) #telemetria {
+  background: #07343b;
+}
+html:not(.gl) #odometro {
+  background: #ffc414;
+}
+html:not(.gl) #automacao {
+  background: #0c0d10;
+}
+html:not(.gl) #geocode {
+  background: #1c45d6;
+}
+
+@media (min-width: 801px) {
+  .hero .lead {
+    max-width: 19em;
+  }
+}
+@media (max-width: 800px), (max-aspect-ratio: 9/10) {
+  .txt,
+  .dir .txt {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-bottom: 72px;
+  }
+  .bloco,
+  .hero .bloco {
+    width: 100%;
+    max-width: 34rem;
+  }
+  .cena h2 {
+    font-size: clamp(32px, 9.4vw, 46px);
+  }
+  .cena .bloco > * + *,
+  .cena .bloco > h2 + * {
+    margin-top: 12px;
+  }
+  .cena .bloco {
+    line-height: 1.42;
+  }
+  .pontos li {
+    padding: 6px 0;
+  }
+  .passos li {
+    padding: 3px 0;
+  }
+  .numero b {
+    font-size: 56px;
+  }
+  .acoes {
+    gap: 10px;
+  }
+  .nota {
+    font-size: 13px;
+  }
+  .hero h1 span:first-child {
+    top: 86px;
+    font-size: min(23vw, 19vh);
+  }
+  .hero h1 span:last-child {
+    top: calc(86px + min(19.5vw, 16vh));
+    font-size: min(20.4vw, 17vh);
+    font-stretch: 88%;
+  }
+  .fim h2 {
+    font-size: min(13vw, 88px);
+  }
+  .fim .txt {
+    padding-top: 50svh;
+  }
+  #gigante {
+    top: 11.5%;
+    right: 5vw;
+    font-size: 24vw;
+    font-stretch: 90%;
+  }
+  .et p {
+    font-size: 13px;
+    padding: 5px 9px;
+  }
+  .et p b {
+    font-size: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .legenda {
+    font-size: 13px;
+    gap: 6px 14px;
+  }
+  .legenda li {
+    gap: 6px;
+  }
+  .legenda li::before {
+    width: 14px;
+  }
+}
+
+/* tela baixa: a classe vem de rolagem.js, porque uma media query de altura troca quando a barra de endereço recolhe */
+.baixa .hero .mote,
+.baixa .cena .bloco .pilha,
+.baixa .cena:not(.hero):not(.fim) .bloco > p:not(.lead):not(.acoes):not(.numero):not(.nota) {
+  display: none;
+}
+.baixa #sinapsi .pontos li:last-child {
+  display: none;
+}

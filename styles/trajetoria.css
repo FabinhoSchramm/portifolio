@@ -1,0 +1,119 @@
+.folha {
+  background: #fff;
+  color: var(--preto);
+  padding-block: clamp(72px, 9vw, 130px);
+}
+.faixa {
+  padding-inline: var(--margem);
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.faixa + .faixa {
+  margin-top: clamp(72px, 8vw, 120px);
+}
+.folha h2 {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.6em;
+}
+.folha h3 {
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-wrap: balance;
+}
+.linha li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 8px 32px;
+  padding: 26px 0;
+  border-top: 2px solid;
+}
+.linha li p:last-child {
+  max-width: 60ch;
+}
+.quando {
+  font-weight: 700;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.2;
+  color: var(--vermelho);
+}
+.caixa {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 40px;
+}
+.caixa dt {
+  font-weight: 800;
+  font-size: clamp(20px, 1.8vw, 26px);
+  margin-bottom: 4px;
+}
+.estudo {
+  margin-top: 44px;
+  background: #ffd21f;
+  padding: 22px 26px;
+  font-size: 18px;
+}
+.duas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px 56px;
+}
+.lista li {
+  border-top: 2px solid;
+}
+.lista li > b,
+.lista li > span {
+  display: block;
+}
+.lista li,
+.lista a {
+  padding: 18px 0;
+}
+.lista li:has(a) {
+  padding: 0;
+}
+.lista a {
+  display: block;
+  text-decoration: none;
+}
+.lista a b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.lista a:hover b {
+  color: var(--vermelho);
+}
+.lista b {
+  font-size: 19px;
+  font-weight: 800;
+}
+.lista a span {
+  display: block;
+}
+
+.rali {
+  max-width: 44rem;
+  margin: -8px 0 36px;
+  font-size: clamp(18px, 1.4vw, 21px);
+  line-height: 1.5;
+}
+.rali b {
+  display: block;
+  font-weight: 800;
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 9/10) {
+  .linha li,
+  .duas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .caixa {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+  }
+}

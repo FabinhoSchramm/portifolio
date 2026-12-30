@@ -1,12 +1,25 @@
-// Na rede de casa: HOST=0.0.0.0 bun tools/servir.ts
-// Servidor local: bun tools/servir.ts  ->  http://127.0.0.1:4321/portifolio/
-const raiz = import.meta.dir + "/..";
-const s = Bun.serve({ port: Number(process.env.PORT ?? 4321), hostname: process.env.HOST ?? "127.0.0.1", async fetch(r) {
-  let p = decodeURIComponent(new URL(r.url).pathname);
-  if (p === "/" || p === "/portifolio") return Response.redirect("/portifolio/", 302);
-  if (!p.startsWith("/portifolio/") || p.includes("..") || p.includes("/.")) return new Response("404", { status: 404 });
-  p = p.slice(11); if (p.endsWith("/")) p += "index.html";
-  const f = Bun.file(raiz + p);
-  return (await f.exists()) ? new Response(f, { headers: { "cache-control": "no-cache" } }) : new Response("404", { status: 404 });
-} });
-console.log(`http://${s.hostname}:${s.port}/portifolio/`);
+// Servidor local, no mesmo caminho do GitHub Pages:
+//   bun tools/servir.ts                  http://127.0.0.1:4321/portifolio/
+//   HOST=0.0.0.0 bun tools/servir.ts     também na rede de casa
+const RAIZ = `${import.meta.dir}/..`;
+const BASE = "/portifolio/";
+
+const naoAchado = () => new Response("404", { status: 404 });
+
+async function responder(pedido: Request) {
+  const caminho = decodeURIComponent(new URL(pedido.url).pathname);
+  if (caminho === "/" || caminho === "/portifolio") return Response.redirect(BASE, 302);
+  if (!caminho.startsWith(BASE) || caminho.includes("..") || caminho.includes("/.")) return naoAchado();
+
+  const pagina = caminho.endsWith("/") ? "index.html" : "";
+  const arquivo = Bun.file(`${RAIZ}/${caminho.slice(BASE.length)}${pagina}`);
+  if (!(await arquivo.exists())) return naoAchado();
+  return new Response(arquivo, { headers: { "cache-control": "no-cache" } });
+}
+
+const servidor = Bun.serve({
+  port: Number(process.env.PORT ?? 4321),
+  hostname: process.env.HOST ?? "127.0.0.1",
+  fetch: responder,
+});
+console.log(`http://${servidor.hostname}:${servidor.port}${BASE}`);

@@ -1,239 +1,42 @@
-"""Gera en.html a partir de index.html:  python tools/ingles.py
-Cada par é (trecho em português entre duas tags, tradução). Frase nova sem tradução interrompe a geração."""
-import pathlib, re, sys
+"""Gera en.html a partir de index.html, com os textos de traducoes.py.
 
-raiz = pathlib.Path(__file__).parent.parent
-html = original = (raiz / "index.html").read_text(encoding="utf8")
+    python tools/ingles.py
 
-CRUS = [  # atributos e cabeçalho
-    ('<html lang="pt-BR">', '<html lang="en">'),
-    ("Desenvolvedor full stack em Curitiba. Sistemas de ponta a ponta: gestão, cadeia de custódia, telemetria veicular e automação com Python, Node.js e React.", "Full stack developer in Curitiba, Brazil. End-to-end systems: management, chain of custody, vehicle telemetry and automation with Python, Node.js and React."),
-    ('<link rel="canonical" href="https://fabinhoschramm.github.io/portifolio/">', '<link rel="canonical" href="https://fabinhoschramm.github.io/portifolio/en.html">'),
-    ('property="og:locale" content="pt_BR"', 'property="og:locale" content="en_US"'),
-    ('property="og:title" content="Fabio Schramm, desenvolvedor full stack"', 'property="og:title" content="Fabio Schramm, full stack developer"'),
-    ("Sistemas de gestão, cadeia de custódia, telemetria veicular e automação. Projetos, experiência e contato.", "Management systems, chain of custody, vehicle telemetry and automation. Projects, experience and contact."),
-    ('property="og:url" content="https://fabinhoschramm.github.io/portifolio/"', 'property="og:url" content="https://fabinhoschramm.github.io/portifolio/en.html"'),
-    ('<a id="idioma" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>', '<a id="idioma" href="index.html" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a>'),
-    ('aria-label="Principal"', 'aria-label="Main"'),
-    ('title="Passeio guiado, com som"', 'title="Guided tour, with sound"'),
-    ('aria-label="Cores da agenda"', 'aria-label="Schedule colors"'),
-    ('aria-label="Fechar detalhes"', 'aria-label="Close details"'),
-    ("subject=Contato%20pelo%20portf%C3%B3lio", "subject=Contact%20from%20your%20portfolio"),
-    ("text=Ol%C3%A1%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar.", "text=Hi%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk."),
-    ("licenses/by/4.0/deed.pt-br", "licenses/by/4.0/deed.en"),
-    ("0,000</b>", "0.000</b>"),
-]
+Para com erro se uma frase mudou no português e ficou sem tradução.
+"""
+import re
+import sys
+from pathlib import Path
 
-TEXTOS = [
-    ("Fabio Schramm, desenvolvedor full stack", "Fabio Schramm, full stack developer"),
-    ("Pular para o conteúdo", "Skip to content"),
-    ("Projetos", "Projects"), ("Trajetória", "Experience"), ("Contato", "Contact"),
-    ("Iniciar tour", "Start tour"), ("Ver projetos", "View projects"), ("Entrar em contato", "Get in touch"),
-    ("Ver detalhes", "View details"), ("Código no GitHub", "Code on GitHub"), ("Fechar", "Close"),
-    ("Em produção", "In production"), ("Projeto atual", "Current project"), ("Homologado", "Officially approved"),
-    ("Funcionalidades", "Features"), ("Desenvolvimento", "Development"), ("Resultados", "Results"), ("Aplicações", "Use cases"),
-    ("Desenvolvedor full stack em Curitiba. Principal responsável pelo Anúbis, da Polícia Científica do Paraná: projeto, desenvolvimento e coordenação da equipe.", "Full stack developer in Curitiba, Brazil. Lead developer of Anúbis at the Paraná Forensic Police, from system design to team leadership."),
-    ("Em constante movimento, como no rali.", "Always moving, like in rally."),
-    # Anúbis
-    ("Sistema de cadeia de custódia, destruição bélica e notificação de eventos adversos da Polícia Científica do Paraná.", "Chain of custody, weapons destruction and adverse event reporting system for the Paraná Forensic Police."),
-    ("Cada vestígio tem histórico permanente: quem recebeu, quem retirou, onde está guardado, com qual lacre e número de vestígio. Sou o principal responsável pelo sistema, do projeto à coordenação da equipe de desenvolvimento.", "Every piece of evidence has a permanent history: who received it, who took it out, where it is stored, and under which seal and evidence number. I am the lead developer, responsible for the system from design to team leadership."),
-    ("<b>Custódia:</b> remessas assinadas da origem ao destino", "<b>Custody:</b> signed transfers from origin to destination"),
-    ("<b>SCDA:</b> controle de destruição bélica", "<b>SCDA:</b> weapons destruction control"),
-    ('<b>NEA:</b> eventos adversos, integrado ao <span class="junto">e-Protocolo</span>', '<b>NEA:</b> adverse events, integrated with <span class="junto">e-Protocolo</span>'),
-    ("Python, FastAPI, MongoDB, React e Kotlin", "Python, FastAPI, MongoDB, React and Kotlin"),
-    ("Cadeia de custódia, destruição bélica e eventos adversos", "Chain of custody, weapons destruction and adverse events"),
-    ("A validade de uma prova depende de saber quem esteve com ela, quando e em que condições. O Anúbis registra esse percurso e reúne, com o mesmo acesso, os módulos de destruição bélica e de eventos adversos.", "Evidence only holds up if you can show who had it, when and in what condition. Anúbis records that path and brings the weapons destruction and adverse event modules under the same login."),
-    ("Custódia", "Custody"),
-    ("<b>Identidade do vestígio:</b> o código acompanha o material do início ao fim, mesmo quando o lacre é trocado", "<b>Evidence identity:</b> the code stays with the item from start to finish, even when the seal is replaced"),
-    ("<b>Histórico permanente:</b> cada movimentação gera um registro que não pode ser editado nem apagado", "<b>Permanent history:</b> every movement creates a record that cannot be edited or deleted"),
-    ("<b>Remessas:</b> guia em PDF com três assinaturas, na criação, no transporte e no recebimento", "<b>Transfers:</b> PDF form with three signatures, at creation, transport and receipt"),
-    ("<b>Protocolo:</b> conferência dos lacres por código de barras e definição do local de guarda", "<b>Intake:</b> barcode check of the seals and assignment of the storage location"),
-    ("<b>Entrega por outros órgãos:</b> cadastro no balcão, com leitura do ofício por OCR e revisão do operador", "<b>Deliveries from other agencies:</b> front desk registration, with OCR reading of the official letter and operator review"),
-    ("<b>Perícia:</b> retirada e devolução em lote, inclusive parcial, com o perito responsável identificado", "<b>Forensic examination:</b> batch check-out and return, including partial returns, with the examiner in charge identified"),
-    ("<b>Estrutura física:</b> salas, estantes, prateleiras e caixas, com controle de capacidade e etiquetas", "<b>Physical storage:</b> rooms, racks, shelves and boxes, with capacity control and labels"),
-    ("<b>Aplicativo Android:</b> consulta de vestígios e inventário em campo", "<b>Android app:</b> evidence lookup and on-site inventory"),
-    ("SCDA, destruição bélica", "SCDA, weapons destruction"),
-    ("Registro das armas e dos demais materiais destruídos por unidade", "Record of weapons and other materials destroyed by each unit"),
-    ("Meta anual, estatísticas mensais e percentual atingido", "Annual target, monthly statistics and percentage achieved"),
-    ("Mapa do Paraná com o resultado de cada unidade", "Map of Paraná with the results of each unit"),
-    ("NEA, notificação de eventos adversos", "NEA, adverse event reporting"),
-    ('Integração direta com o <span class="junto">e-Protocolo</span>', 'Direct integration with <span class="junto">e-Protocolo</span>, the state\'s digital case filing system'),
-    ("Painel de prioridades, com as notificações há mais tempo em trâmite", "Priority board showing the longest-pending reports"),
-    ("Comparação entre períodos e distribuição por unidade e servidor", "Comparison between periods and breakdown by unit and staff member"),
-    ("Principal responsável pelo projeto, de ponta a ponta, e pela coordenação da equipe de desenvolvimento", "Lead developer, responsible for the project end to end and for leading the development team"),
-    ("API em Python, em migração de Flask para FastAPI, com MongoDB", "Python API, being migrated from Flask to FastAPI, with MongoDB"),
-    ("Falhas em sistemas externos não interrompem o trabalho: o envio fica em fila e é refeito", "Failures in external systems do not stop the work: submissions are queued and retried"),
-    ("Interface em React com TanStack Query, Router e Table e Tailwind CSS", "React interface with TanStack Query, Router and Table, and Tailwind CSS"),
-    ("Aplicativo em Kotlin com Jetpack Compose", "Kotlin app with Jetpack Compose"),
-    ("Testes automatizados das regras de negócio", "Automated tests for the business rules"),
-    # S.I.G.M.A
-    ("Sistema Integrado de Gestão de Manutenção e Abastecimento.", "Integrated Maintenance and Fuel Management System."),
-    ("Sistema Integrado de Gestão de Manutenção e Abastecimento", "Integrated Maintenance and Fuel Management System"),
-    ("Gestão da frota da Polícia Científica do Paraná, instituída pela Portaria nº 043/2026-GAB. Desenvolvido de ponta a ponta, dos requisitos à implantação.", "Fleet management for the Paraná Forensic Police, established by Ordinance No. 043/2026-GAB. Built end to end, from requirements to deployment."),
-    ("Dashboards de abastecimento e manutenção", "Fuel and maintenance dashboards"),
-    ("Alertas de manutenção preventiva e de CNH", "Preventive maintenance and driver's license alerts"),
-    ("Empréstimo de viaturas com aprovação", "Vehicle loans with approval"),
-    ("Node.js, Express, MongoDB e React", "Node.js, Express, MongoDB and React"),
-    ("Sistema homologado e em uso na Polícia Científica do Paraná. Reúne o que é preciso saber sobre a frota: quem está com cada viatura, quanto ela consome, quanto custa e quando deve parar para revisão.", "Officially approved and in use at the Paraná Forensic Police. It answers the questions that matter about the fleet: who has each vehicle, how much fuel it uses, what it costs and when it is due for service."),
-    ("Instituído pela Portaria nº 043/2026-GAB, publicada no Diário Oficial Executivo nº 112113, página 77.", "Established by Ordinance No. 043/2026-GAB, published in the state's official gazette (Diário Oficial Executivo) No. 112113, page 77."),
-    ("<b>Dashboard de abastecimento:</b> litros, valores, quilômetros rodados e consumo médio de cada viatura", "<b>Fuel dashboard:</b> liters, cost, distance driven and average consumption of each vehicle"),
-    ("<b>Dashboard de manutenção:</b> serviços, estabelecimentos e custos, com o histórico completo de cada viatura", "<b>Maintenance dashboard:</b> services, repair shops and costs, with the full history of each vehicle"),
-    ("<b>Alertas de manutenção preventiva:</b> gerados pelo odômetro e pela data do último serviço", "<b>Preventive maintenance alerts:</b> triggered by the odometer and the date of the last service"),
-    ("<b>Alertas de CNH:</b> aviso de vencimento da habilitação dos condutores", "<b>Driver's license alerts:</b> notice of upcoming license expiration"),
-    ("<b>Auditoria semestral:</b> relatório com histórico de manutenção, abastecimento e fotos de cada viatura", "<b>Six-month audit:</b> report with maintenance and fuel history and photos of each vehicle"),
-    ("<b>Planos de manutenção:</b> intervalos em quilômetros e meses definidos por modelo e herdados por todas as viaturas dele", "<b>Maintenance plans:</b> intervals in kilometers and months, set per model and inherited by all its vehicles"),
-    ("<b>Empréstimos:</b> calendário com pedido, aprovação, retirada e devolução, que atualiza a situação e o odômetro da viatura", "<b>Loans:</b> calendar with request, approval, pick-up and return, which updates the vehicle's status and odometer"),
-    ("<b>Relatórios:</b> PDF por período, unidade, combustível ou placa e exportação das tabelas para planilha", "<b>Reports:</b> PDF by period, unit, fuel type or license plate, and table export to spreadsheets"),
-    ("<b>Importação:</b> planilhas de abastecimento e manutenção processadas em lote", "<b>Import:</b> batch processing of fuel and maintenance spreadsheets"),
-    ("API REST em Node.js e Express, com interface em React", "REST API in Node.js and Express, with a React interface"),
-    ("Cache no navegador, com 75% menos requisições na navegação entre páginas", "Browser caching, with 75% fewer requests when moving between pages"),
-    ("Tratamento de erros centralizado em toda a API", "Centralized error handling across the API"),
-    ("Modelagem e consultas agregadas em MongoDB", "MongoDB data modeling and aggregation queries"),
-    # SinaPSI
-    ("Sistema de agendamento de exames psiquiátricos da Polícia Científica do Paraná.", "Psychiatric examination scheduling system for the Paraná Forensic Police."),
-    ("Marca cada exame respeitando a agenda e as compensações dos psiquiatras e avisa por e-mail as varas criminais e os órgãos competentes. Desenvolvido de ponta a ponta.", "Books each examination around the psychiatrists' schedules and time off in lieu, and emails the criminal courts and relevant agencies. Built end to end."),
-    ("Distribuição automática entre os psiquiatras", "Automatic distribution among psychiatrists"),
-    ("Compensação de agenda, férias e feriados", "Time off in lieu, vacations and holidays"),
-    ("Avisos por e-mail em cada etapa", "Email notices at every step"),
-    ("Node.js, MongoDB, React e TanStack Query", "Node.js, MongoDB, React and TanStack Query"),
-    ("Agendado", "Scheduled"), ("Concluído", "Completed"), ("Não compareceu", "No-show"),
-    ("Agendamento e acompanhamento de exames psiquiátricos", "Scheduling and tracking of psychiatric examinations"),
-    ("Cada exame depende da agenda do psiquiatra, da unidade em que ele atende e da comunicação com a Justiça. O SinaPSI cuida das três partes, da marcação ao relatório.", "Each examination depends on the psychiatrist's schedule, the unit where they work and communication with the courts. SinaPSI handles all three, from booking to report."),
-    ("<b>Agenda:</b> mostra horários livres e ocupados e impede marcação em conflito", "<b>Schedule:</b> shows free and busy slots and prevents conflicting bookings"),
-    ("<b>Compensação de agenda:</b> bloqueia os horários do psiquiatra no dia, com registro para auditoria", "<b>Time off in lieu:</b> blocks the psychiatrist's slots for the day, with an audit record"),
-    ("<b>Férias, feriados e datas especiais:</b> considerados antes de cada marcação", "<b>Vacations, holidays and special dates:</b> checked before every booking"),
-    ("<b>Distribuição:</b> divisão automática e equilibrada dos exames por unidade, conforme a disponibilidade dos psiquiatras", "<b>Distribution:</b> automatic, balanced split of examinations by unit, based on psychiatrist availability"),
-    ("<b>Comunicação:</b> e-mails às varas criminais e aos órgãos competentes sobre agendamento, conclusão e não comparecimento, com assinatura individual e revisão antes do envio", "<b>Communication:</b> emails to criminal courts and relevant agencies about scheduling, completion and no-shows, with individual signatures and review before sending"),
-    ("<b>Resultados:</b> exame realizado, não comparecimento e solicitações da vara, com rastreio do pedido ao encaminhamento", "<b>Outcomes:</b> completed examinations, no-shows and court requests, tracked from request to referral"),
-    ("<b>Transferências:</b> mudança de unidade programada; até a véspera os exames ficam na origem e, a partir da data, no destino", "<b>Transfers:</b> scheduled change of unit; examinations stay at the original unit until the day before and move to the new one from that date"),
-    ("<b>Painel e relatórios:</b> exames agendados, concluídos e cancelados por unidade, com documentos em PDF", "<b>Dashboard and reports:</b> scheduled, completed and canceled examinations by unit, with PDF documents"),
-    ("API em Node.js, com interface em React", "Node.js API with a React interface"),
-    ("Envio pela API do Gmail, com nova tentativa em falhas de rede", "Email delivery through the Gmail API, with retries on network failures"),
-    ("Consultas agregadas em MongoDB: o painel carrega com uma única requisição", "MongoDB aggregation queries: the dashboard loads with a single request"),
-    ("Cache e atualização dos dados com TanStack Query", "Data caching and refresh with TanStack Query"),
-    # Telemetria
-    ("Dashboard de telemetria", "Telemetry dashboard"),
-    ("Painel web com dados de RPM, OBD-II, GPS e temperatura das frotas atendidas pela Cllick Solutions.", "Web dashboard with RPM, OBD-II, GPS and temperature data from the fleets served by Cllick Solutions."),
-    ("Desenvolvido de ponta a ponta, da coleta dos dados ao painel. O processamento e a emissão dos relatórios, antes manuais, passaram a ser automáticos.", "Built end to end, from data collection to the dashboard. Processing and reporting, once manual, became automatic."),
-    ("<b>70%</b> de redução no tempo de emissão de relatórios", "<b>70%</b> less time spent producing reports"),
-    ("Django, Pandas, Chart.js, MySQL e Google Maps API", "Django, Pandas, Chart.js, MySQL and Google Maps API"),
-    ("Cllick Solutions, 2021 a 2023", "Cllick Solutions, 2021 to 2023"),
-    ("Gráficos interativos de consumo, eficiência e padrão de uso", "Interactive charts of consumption, efficiency and usage patterns"),
-    ("Pipeline com Pandas para grandes volumes de telemetria", "Pandas pipeline for large volumes of telemetry"),
-    ("Relatórios automáticos configurados por cliente", "Automatic reports configured per client"),
-    ("Integração de sensores de RPM, OBD-II, GPS e temperatura", "Integration of RPM, OBD-II, GPS and temperature sensors"),
-    ("Correção de endereços a partir das coordenadas, com Google Maps API", "Address correction from coordinates, using the Google Maps API"),
-    ("Alertas por regras de telemetria configuráveis", "Alerts based on configurable telemetry rules"),
-    ("70% menos tempo na geração de relatórios", "70% less time generating reports"),
-    ("Maior precisão na localização dos veículos", "More accurate vehicle location"),
-    ("Atendimento simultâneo de vários clientes, com painéis separados", "Multiple clients served at once, with separate dashboards"),
-    # ODO Sync
-    ("Correção remota do odômetro de rastreadores veiculares por SMS.", "Remote odometer correction for vehicle trackers over SMS."),
-    ("Os modelos GV50 e GV55 perdiam o sinal GSM durante a rota e registravam a quilometragem errada. O script lê o valor informado pelo motorista e reconfigura o aparelho.", "The GV50 and GV55 models lost GSM signal along the route and recorded the wrong mileage. The script reads the value reported by the driver and reconfigures the device."),
-    ("Motorista envia o formulário", "Driver submits the form"), ("Script lê a planilha a cada 5 segundos", "Script reads the spreadsheet every 5 seconds"),
-    ("Comando AT é enviado por SMS", "AT command is sent by SMS"), ("Rastreador atualiza o odômetro", "Tracker updates the odometer"),
-    ("Sincronização de odômetros por SMS", "Odometer synchronization over SMS"),
-    ("Lê as respostas do formulário no Google Sheets a cada 5 segundos", "Reads the form responses in Google Sheets every 5 seconds"),
-    ("Identifica o modelo e o SIM card pela placa do veículo", "Identifies the model and SIM card from the license plate"),
-    ("Envia o comando AT correspondente ao modelo, GV50 ou GV55", "Sends the AT command for the model, GV50 or GV55"),
-    ("Verifica duplicidade antes do envio", "Checks for duplicates before sending"),
-    ("Registra o histórico no MySQL e os erros em arquivo e banco", "Logs the history in MySQL and errors to file and database"),
-    ("Reinicia automaticamente após falhas", "Restarts automatically after failures"),
-    ("Python 3.12, Google Sheets API, OAuth2, gspread, MySQL e Requests", "Python 3.12, Google Sheets API, OAuth2, gspread, MySQL and Requests"),
-    # Automação
-    ("Automação e monitoramento", "Automation and monitoring"),
-    ("Scripts de recuperação e monitoramento dos servidores de rastreamento da Cllick Solutions.", "Recovery and monitoring scripts for the Cllick Solutions tracking servers."),
-    ("Após uma queda de energia, os serviços eram restabelecidos sem intervenção manual. A disponibilidade ficou próxima de 100%.", "After a power outage, services came back without manual intervention. Uptime stayed close to 100%."),
-    ("Queda de energia", "Power outage"), ("Reinício dos serviços em ordem definida", "Services restarted in a set order"),
-    ("Renovação das sessões expiradas", "Expired sessions renewed"), ("Verificação e envio de alertas", "Checks run and alerts sent"),
-    ("Python, Bash, cron e Linux", "Python, Bash, cron and Linux"),
-    ("<b>Logins:</b> bot que revalida sessões expiradas", "<b>Logins:</b> bot that renews expired sessions"),
-    ("<b>Quedas de energia:</b> serviços críticos reiniciados na ordem correta", "<b>Power outages:</b> critical services restarted in the right order"),
-    ("<b>Odômetro:</b> correção remota por formulário web e SMS", "<b>Odometer:</b> remote correction via web form and SMS"),
-    ("<b>Manutenção:</b> rotinas Bash no cron com limite de CPU", "<b>Maintenance:</b> Bash routines in cron with a CPU limit"),
-    ("<b>Monitoramento:</b> verificação contínua com alertas", "<b>Monitoring:</b> continuous checks with alerts"),
-    ("Disponibilidade próxima de 100%", "Uptime close to 100%"), ("Redução da intervenção manual", "Less manual intervention"),
-    # Reverse Geocode
-    ("Conversão em lote de coordenadas geográficas em endereços.", "Batch conversion of geographic coordinates into addresses."),
-    ("O programa lê planilhas do Excel com latitude e longitude e gera um relatório com rua, bairro, cidade e CEP. Funciona em Windows, Linux e macOS.", "The program reads Excel spreadsheets with latitude and longitude and produces a report with street, neighborhood, city and postal code. Runs on Windows, Linux and macOS."),
-    ("Python, Pandas, Geopy e Nominatim", "Python, Pandas, Geopy and Nominatim"),
-    ('Mapa: centro de Curitiba, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Altura dos prédios aproximada.', 'Map: downtown Curitiba, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Building heights are approximate.'),
-    ("Conversão de coordenadas em endereços", "Converting coordinates into addresses"),
-    ("Processa vários arquivos Excel por execução", "Processes several Excel files per run"),
-    ("Monta rua, número, bairro, cidade, estado e CEP", "Builds street, number, neighborhood, city, state and postal code"),
-    ("Trata coordenadas vazias, inválidas e endereços incompletos", "Handles empty or invalid coordinates and incomplete addresses"),
-    ("Salva o relatório em Documentos e abre a pasta ao terminar", "Saves the report to Documents and opens the folder when done"),
-    ("Detecta o sistema operacional e remove os arquivos temporários", "Detects the operating system and removes temporary files"),
-    ("Dados de rastreamento veicular", "Vehicle tracking data"), ("Análise de rotas e relatórios geográficos", "Route analysis and geographic reports"),
-    # Trajetória
-    ('<b>Por que um carro de rali?</b> No rali, cada prova é corrida no limite, em busca do menor tempo possível, e ninguém vence sozinho. O piloto só acelera porque confia no navegador, que indica o caminho, e na equipe, que prepara o carro para a próxima prova. Trabalho do mesmo jeito: em constante movimento, aprendendo a cada projeto e confiando em quem está ao meu lado.', '<b>Why a rally car?</b> In rallying, every stage is driven at the limit, chasing the shortest possible time, and nobody wins alone. The driver can only push because they trust the <span class="junto">co-driver</span>, who calls the route, and the team, who get the car ready for the next stage. I work the same way: always moving, learning from every project and trusting the people beside me.'),
-    ("Desde abr. 2026", "Since Apr 2026"), ("Ago. 2025 a abr. 2026", "Aug 2025 to Apr 2026"), ("Jun. 2021 a dez. 2023", "Jun 2021 to Dec 2023"),
-    ("Jun. 2020 a maio 2022", "Jun 2020 to May 2022"), ("Jun. a dez. 2019", "Jun to Dec 2019"), ("Jun. a dez. 2018", "Jun to Dec 2018"),
-    ("2025 a 2027", "2025 to 2027"), ("2016 a 2019", "2016 to 2019"),
-    ("Desenvolvedor, Polícia Científica do Paraná", "Developer, Paraná Forensic Police (Polícia Científica do Paraná)"),
-    ("Principal responsável pelo Anúbis, de ponta a ponta: requisitos, arquitetura, banco de dados, API, interface web, aplicativo Android e implantação. Coordenação da equipe de desenvolvimento, com organização das entregas e orientação técnica.", "Lead developer of Anúbis, end to end: requirements, architecture, database, API, web interface, Android app and deployment. Leadership of the development team, covering delivery planning and technical guidance."),
-    ("Estágio em desenvolvimento, Polícia Científica do Paraná", "Software Development Intern, Paraná Forensic Police"),
-    ("Dois sistemas criados de ponta a ponta e em produção: o S.I.G.M.A, que gere a manutenção e o abastecimento da frota e foi instituído por portaria no Diário Oficial, e o SinaPSI, que agenda exames psiquiátricos e comunica as varas criminais.", "Two systems built end to end and in production: S.I.G.M.A, which manages fleet maintenance and fuel and was established by an ordinance in the official gazette, and SinaPSI, which schedules psychiatric examinations and notifies the criminal courts."),
-    ("Desenvolvedor Python, Cllick Solutions", "Python Developer, Cllick Solutions"),
-    ("Automação da operação de rastreamento, do levantamento da necessidade à execução em produção: dashboard de telemetria, relatórios de frota para vários clientes, correção de hodômetro por SMS e retomada dos sistemas após queda de energia. O tempo de emissão de relatórios caiu 70%.", "Automation of the tracking operation, from identifying the need to running in production: telemetry dashboard, fleet reports for multiple clients, odometer correction over SMS and system recovery after power outages. Reporting time dropped by 70%."),
-    ("Suporte técnico, Cllick Solutions", "Technical Support, Cllick Solutions"),
-    ("Configuração e atualização remota de rastreadores GNSS, sensores de RPM, OBD, temperatura e fadiga com RFID e comunicação via satélite. Criação de alertas, regras e pontuação de motoristas nas plataformas de rastreamento.", "Remote setup and updates of GNSS trackers and of RPM, OBD, temperature and fatigue sensors, with RFID and satellite communication. Creation of alerts, rules and driver scoring on the tracking platforms."),
-    ("Estágio em eletromecânica, Henry Equipamentos Eletrônicos e Sistemas", "Electromechanics Intern, Henry Equipamentos Eletrônicos e Sistemas"),
-    ("Montagem e manutenção de baterias, testes em motores elétricos de 12 V e 36 V, soldagem de componentes e montagem de relógios de ponto.", "Battery assembly and maintenance, testing of 12 V and 36 V electric motors, component soldering and time clock assembly."),
-    ("Estágio em eletromecânica, Sul Equipamentos", "Electromechanics Intern, Sul Equipamentos"),
-    ("Montagem de retroescavadeiras, manutenção de transmissões New Holland, com diagnóstico de falhas e testes, e fabricação de peça em torno mecânico.", "Backhoe loader assembly, New Holland transmission maintenance, including fault diagnosis and testing, and part machining on a lathe."),
-    ("Formação", "Education"),
-    ("Tecnólogo em Análise e Desenvolvimento de Sistemas, UNINTER", "Technology degree in Systems Analysis and Development, UNINTER"),
-    ("Desenvolvimento de software, bancos de dados, arquitetura de aplicações e gestão de projetos. Curso finalizado, com certificado previsto para fevereiro de 2027.", "Software development, databases, application architecture and project management. Coursework completed, with the certificate expected in February 2027."),
-    ("Técnico em Eletromecânica, CEEP Curitiba", "Technical diploma in Electromechanics, CEEP Curitiba"),
-    ("Automação industrial, sensores e manutenção preventiva e corretiva.", "Industrial automation, sensors, and preventive and corrective maintenance."),
-    # Competências
-    ("Competências técnicas", "Technical skills"),
-    ("Projeto de ponta a ponta", "End-to-end delivery"),
-    ("Levantamento de requisitos, arquitetura, modelagem de dados, desenvolvimento, implantação e evolução em produção", "Requirements gathering, architecture, data modeling, development, deployment and continued improvement in production"),
-    ("Coordenação de equipe", "Team leadership"),
-    ("Organização de entregas, distribuição de tarefas, orientação técnica e padrões de código para a equipe", "Delivery planning, task assignment, technical guidance and code standards for the team"),
-    ("Python, FastAPI, Flask, Django, Node.js, Express, APIs REST, autenticação e permissões por perfil", "Python, FastAPI, Flask, Django, Node.js, Express, REST APIs, authentication and role-based permissions"),
-    ("React 19, JavaScript, TanStack Query, Router e Table, React Hook Form, Zod, Tailwind CSS", "React 19, JavaScript, TanStack Query, Router and Table, React Hook Form, Zod, Tailwind CSS"),
-    ("Dados", "Data"),
-    ("MongoDB (modelagem, agregações e otimização de consultas), MySQL, Pandas, dashboards e relatórios em PDF", "MongoDB (modeling, aggregations and query optimization), MySQL, Pandas, dashboards and PDF reports"),
-    ("Aplicativos Android com Kotlin e Jetpack Compose", "Android apps with Kotlin and Jetpack Compose"),
-    ("Integrações", "Integrations"),
-    ("APIs do Google (Gmail, Drive, Sheets e Maps), SMS, OCR e coleta de dados com Playwright", "Google APIs (Gmail, Drive, Sheets and Maps), SMS, OCR and data collection with Playwright"),
-    ("Automação e infraestrutura", "Automation and infrastructure"),
-    ("Linux, Bash, cron, Nginx, Git, monitoramento e recuperação após falhas", "Linux, Bash, cron, Nginx, Git, monitoring and failure recovery"),
-    ("Telemetria", "Telemetry"),
-    ("GNSS e GPS, OBD-II, RFID, comunicação via satélite, Queclink, Suntech e Teltonika", "GNSS and GPS, OBD-II, RFID, satellite communication, Queclink, Suntech and Teltonika"),
-    ("<b>Em estudo:</b> TypeScript, Docker, Kubernetes, microsserviços, GraphQL, CI/CD com GitHub Actions, AWS e Azure.", "<b>Currently studying:</b> TypeScript, Docker, Kubernetes, microservices, GraphQL, CI/CD with GitHub Actions, AWS and Azure."),
-    ("Certificados", "Certificates"), ("MongoDB, verificável no Credly", "MongoDB, verifiable on Credly"),
-    ("SAP S/4HANA Cloud, áreas funcionais e de negócio", "SAP S/4HANA Cloud, functional and business areas"),
-    ("Inglês avançado", "Advanced English"), ("Outros projetos", "Other projects"),
-    ("Controle de e-Protocolos da DIROP", "DIROP e-Protocolo tracking"),
-    ("Para a Direção Operacional da Polícia Científica do Paraná. Mostra onde está cada protocolo, o motivo do envio e há quantos dias tramita, com atualização em lote e integração à API do Google Drive", "For the Operations Directorate of the Paraná Forensic Police. Shows where each case file is, why it was sent and how many days it has been pending, with batch updates and Google Drive API integration"),
-    ("Ferramenta de linha de comando em Python para baixar e converter vídeos e playlists, com preenchimento de título, artista e capa", "Python command-line tool to download and convert videos and playlists, filling in title, artist and cover art"),
-    ("Perfil no GitHub", "GitHub profile"),
-    # Contato
-    ("Sistemas de ponta a ponta, APIs, integrações e automação. Atendimento remoto, com resposta em até 24 horas nos dias úteis.", "End-to-end systems, APIs, integrations and automation. Available remotely, with replies within 24 hours on business days."),
-    ("Enviar e-mail", "Send email"), ("Copiar", "Copy"), (" km rodados", " km driven"),
-    ('Carro 3D: "Subaru Impreza WRX STi Version VI (GC8)", de ', '3D car: "Subaru Impreza WRX STi Version VI (GC8)", by '),
-    (', modificado. Piloto: adaptado de "Animated Red Sports Car with Driver Loop", de ', ', modified. Driver: adapted from "Animated Red Sports Car with Driver Loop", by '),
-    (", com nova pose e malha reduzida. Som: gravação de uma Ferrari F40 LM, de Pole Position Production, Sonniss GDC Game Audio Bundle, editada. Sem vínculo com a fabricante.", ", with a new pose and reduced mesh. Sound: recording of a Ferrari F40 LM by Pole Position Production, Sonniss GDC Game Audio Bundle, edited. Not affiliated with the manufacturer."),
-]
+from traducoes import HTML, IGUAIS, TEXTOS
 
-# iguais nos dois idiomas
-IGUAIS = {"Fabio Schramm", "Fabio", "Schramm", "Anúbis", "S.I.G.M.A", "SinaPSI", "Real-Time ODO Sync", "Reverse Geocode", "Back-end", "Front-end", "Mobile", "SCDA:", "NEA:", "e-Protocolo", "70%", "Logins:",
-    "OpenStreetMap", "CRUD Operations in MongoDB", "MongoDB Query Optimization Techniques", "Networking Basics", "Cisco, 2026", "SAP, 2025", "Microcamp", "YouTube to MP3", "github.com/FabinhoSchramm",
-    "WhatsApp", "LinkedIn", "GitHub", "fabio.schramm.filho@gmail.com", "Mona x Supercars", "CC BY 4.0", "LasquetiSpice", "000000", "0", "km/h", ","}
+RAIZ = Path(__file__).parent.parent
 
-for pt, en in CRUS:
-    if pt not in html: sys.exit(f"não achei: {pt}")
-    html = html.replace(pt, en)
-for pt, en in TEXTOS:
-    if f">{pt}<" not in html: sys.exit(f"não achei: {pt}")
-    html = html.replace(f">{pt}<", f">{en}<")
 
-nos = lambda h: {t.strip() for t in re.findall(r">([^<>]+)<", h.split("<body>")[1]) if t.strip()}
-faltam = sorted((nos(html) & nos(original)) - IGUAIS)
-if faltam: sys.exit("sem tradução:\n  " + "\n  ".join(faltam))
-(raiz / "en.html").write_text(html, encoding="utf8", newline="\n")
-print("en.html gerado")
+def trocar(html, antes, depois, frase):
+    if antes not in html:
+        sys.exit(f"não achei: {frase}")
+    return html.replace(antes, depois)
+
+
+def textos(html):
+    corpo = html.split("<body>")[1]
+    return {texto.strip() for texto in re.findall(r">([^<>]+)<", corpo) if texto.strip()}
+
+
+def traduzir(portugues):
+    html = portugues
+    for pt, en in HTML:
+        html = trocar(html, pt, en, pt)
+    for pt, en in TEXTOS:
+        html = trocar(html, f">{pt}<", f">{en}<", pt)
+    faltam = sorted((textos(html) & textos(portugues)) - IGUAIS)
+    if faltam:
+        sys.exit("sem tradução:\n  " + "\n  ".join(faltam))
+    return html
+
+
+if __name__ == "__main__":
+    portugues = (RAIZ / "index.html").read_text(encoding="utf8")
+    (RAIZ / "en.html").write_text(traduzir(portugues), encoding="utf8", newline="\n")
+    print("en.html gerado")

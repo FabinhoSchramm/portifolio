@@ -1,16 +1,42 @@
-// Converte a resposta do Overpass (OpenStreetMap, ODbL) em ruas e prédios leves. Unidade: decímetros a partir do marco.
-// bun tools/mapa.mjs osm.json assets/mapa.json
+// Converte a resposta do Overpass (OpenStreetMap, ODbL) em ruas e prédios leves para o mapa do Reverse Geocode.
+//   bun tools/mapa.mjs osm.json assets/mapa.json
 import { readFileSync, writeFileSync } from "node:fs";
-const LAT = -25.4297, LON = -49.2719, KY = 111320, KX = KY * Math.cos((LAT * Math.PI) / 180);
-const WIDE = { primary: 13, secondary: 12, tertiary: 11, residential: 9, living_street: 8, pedestrian: 8, unclassified: 9 };
-const xy = (g) => g.flatMap((p) => [Math.round((p.lon - LON) * KX * 10), Math.round((p.lat - LAT) * -KY * 10)]);
-const ruas = [], predios = [], pracas = [];
-for (const e of JSON.parse(readFileSync(process.argv[2], "utf8")).elements) {
-  if (!e.geometry) continue;
-  const t = e.tags, p = xy(e.geometry);
-  if (t.building) predios.push([Math.round(parseFloat(t.height) || (parseFloat(t["building:levels"]) || 0) * 3.1), ...p.slice(0, -2)]);
-  else if (t.leisure) pracas.push(p.slice(0, -2));
-  else if (t.area !== "yes") ruas.push([WIDE[t.highway] ?? 7, ...p]);
+
+const [, , entrada, saida] = process.argv;
+
+const MARCO = { lat: -25.4297, lon: -49.2719 }; // Praça Tiradentes
+const METROS_POR_GRAU = 111320;
+const METROS_POR_GRAU_LON = METROS_POR_GRAU * Math.cos((MARCO.lat * Math.PI) / 180);
+const METROS_POR_ANDAR = 3.1;
+const LARGURA = {
+  primary: 13,
+  secondary: 12,
+  tertiary: 11,
+  residential: 9,
+  unclassified: 9,
+  living_street: 8,
+  pedestrian: 8,
+};
+const LARGURA_PADRAO = 7;
+
+// decímetros a partir do marco: [x1, z1, x2, z2, ...]
+const contorno = (geometria) =>
+  geometria.flatMap(({ lat, lon }) => [
+    Math.round((lon - MARCO.lon) * METROS_POR_GRAU_LON * 10),
+    Math.round((lat - MARCO.lat) * -METROS_POR_GRAU * 10),
+  ]);
+
+const altura = (tags) =>
+  Math.round(parseFloat(tags.height) || (parseFloat(tags["building:levels"]) || 0) * METROS_POR_ANDAR);
+
+const ruas = [];
+const predios = [];
+for (const { geometry, tags } of JSON.parse(readFileSync(entrada, "utf8")).elements) {
+  if (!geometry) continue;
+  const pontos = contorno(geometry);
+  if (tags.building) predios.push([altura(tags), ...pontos.slice(0, -2)]);
+  else if (!tags.leisure && tags.area !== "yes") ruas.push([LARGURA[tags.highway] ?? LARGURA_PADRAO, ...pontos]);
 }
-writeFileSync(process.argv[3], JSON.stringify({ ruas, predios, pracas }));
-console.log(ruas.length, "ruas", predios.length, "prédios", predios.filter((p) => p[0]).length, "com altura");
+
+writeFileSync(saida, JSON.stringify({ ruas, predios }));
+console.log(`${ruas.length} ruas, ${predios.length} prédios`);
